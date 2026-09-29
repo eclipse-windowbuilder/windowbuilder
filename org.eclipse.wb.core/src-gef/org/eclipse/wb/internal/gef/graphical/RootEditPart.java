@@ -14,12 +14,12 @@ package org.eclipse.wb.internal.gef.graphical;
 
 import org.eclipse.wb.core.branding.BrandingUtils;
 import org.eclipse.wb.gef.core.IEditPartViewer;
-import org.eclipse.wb.internal.draw2d.RootFigure;
 
 import org.eclipse.draw2d.Graphics;
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.Layer;
 import org.eclipse.draw2d.LayeredPane;
+import org.eclipse.draw2d.StackLayout;
 import org.eclipse.draw2d.Viewport;
 import org.eclipse.draw2d.geometry.Dimension;
 import org.eclipse.gef.DragTracker;
@@ -70,8 +70,10 @@ public class RootEditPart extends SimpleRootEditPart implements LayerManager {
 	 * @param layeredPane the parent for the created layers
 	 */
 	protected void createLayers(LayeredPane layeredPane) {
+		Layer primaryLayer = new Layer();
+		primaryLayer.setLayoutManager(new StackLayout());
 		layeredPane.add(new DesignLayer(), IEditPartViewer.PRIMARY_LAYER_SUB_1);
-		layeredPane.add(new Layer(), LayerConstants.PRIMARY_LAYER);
+		layeredPane.add(primaryLayer, LayerConstants.PRIMARY_LAYER);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.HANDLE_LAYER_SUB_1);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.HANDLE_LAYER_SUB_2);
 		layeredPane.add(new DesignLayer(), LayerConstants.HANDLE_LAYER);
@@ -81,7 +83,7 @@ public class RootEditPart extends SimpleRootEditPart implements LayerManager {
 		layeredPane.add(new DesignLayer(), LayerConstants.FEEDBACK_LAYER);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.FEEDBACK_LAYER_ABV_1);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.CLICKABLE_LAYER);
-		layeredPane.add(new Layer(), IEditPartViewer.MENU_PRIMARY_LAYER);
+		layeredPane.add(new DesignLayer(), IEditPartViewer.MENU_PRIMARY_LAYER);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.MENU_HANDLE_LAYER);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.MENU_HANDLE_LAYER_STATIC);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.MENU_FEEDBACK_LAYER);
@@ -117,7 +119,7 @@ public class RootEditPart extends SimpleRootEditPart implements LayerManager {
 	protected IFigure createFigure() {
 		Viewport viewport = new Viewport(true);
 
-		m_innerLayers = new RootFigure();
+		m_innerLayers = new LayeredPane();
 		createLayers(m_innerLayers);
 
 		viewport.setContents(m_innerLayers);

@@ -29,7 +29,6 @@ import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.MarginBorder;
 import org.eclipse.draw2d.XYLayout;
 import org.eclipse.draw2d.geometry.Insets;
-import org.eclipse.draw2d.geometry.Rectangle;
 import org.eclipse.gef.EditPart;
 import org.eclipse.gef.EditPolicy;
 
@@ -180,14 +179,6 @@ public final class DesignRootEditPart extends DesignEditPart {
 		// Figure
 		//
 		////////////////////////////////////////////////////////////////////////////
-		@Override
-		public Rectangle getBounds() {
-			IFigure parentFigure = getParent();
-			if (parentFigure != null) {
-				return parentFigure.getBounds().getCopy();
-			}
-			return super.getBounds();
-		}
 
 		@Override
 		public boolean useLocalCoordinates() {

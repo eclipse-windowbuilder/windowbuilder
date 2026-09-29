@@ -59,6 +59,7 @@ public final class ViewersComposite extends Composite {
 		m_verticalViewer.getControl().setScrollBarVisibility(FigureCanvas.NEVER);
 		m_viewer = new GraphicalViewer();
 		m_viewer.createControl(this);
+		m_viewer.getControl().setBackground(ColorConstants.listBackground);
 		// add listeners
 		{
 			addListener(SWT.Resize, new Listener() {
