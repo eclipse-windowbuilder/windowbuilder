@@ -192,11 +192,6 @@ public final class EnvironmentUtils extends AbstractUIPlugin {
 	// Testing
 	//
 	////////////////////////////////////////////////////////////////////////////
-	private static final String WBP_BURNINGWAVE = "wbp.burningwave.enabled";
-
-	public static boolean isBurningWaveEnabled() {
-		return Boolean.valueOf(System.getProperty(WBP_BURNINGWAVE, Boolean.FALSE.toString()));
-	}
 
 	private static final boolean IS_ICU4J_ENABLED = Platform.getBundle("com.ibm.icu") != null;
 
