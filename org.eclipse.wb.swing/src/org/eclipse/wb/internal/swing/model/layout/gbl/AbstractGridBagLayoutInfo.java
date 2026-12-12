@@ -261,7 +261,7 @@ public abstract class AbstractGridBagLayoutInfo extends LayoutInfo implements IP
 			});
 			// we changed minimum size for columns/rows, force layout
 			if (afterRefreshFilled()) {
-				getContainer().getContainer().doLayout();
+				getContainer().getContainer().revalidate();
 				((AbstractComponentInfo) getRoot()).getTopBoundsSupport().apply();
 			}
 		}

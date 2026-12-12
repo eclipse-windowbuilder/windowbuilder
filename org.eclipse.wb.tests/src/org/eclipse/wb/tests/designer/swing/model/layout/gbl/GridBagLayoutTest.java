@@ -768,6 +768,14 @@ public class GridBagLayoutTest extends AbstractGridBagLayoutTest {
 				}""");
 		refresh();
 		ComponentInfo button = getJavaInfoByName("button");
+		// check minimum sizes
+		GridBagLayout layout = (GridBagLayout) ((ContainerInfo) button.getParent()).getLayout().getObject();
+		int[] heights = layout.getLayoutDimensions()[1];
+		// Assert cells to be larger than EMPTY_DIM in AbstractGridBagLayoutInfo
+		assertEquals(heights.length, 2);
+		assertTrue(heights[0] >= 25, "cell is smaller than minimum height: " + heights[0]);
+		// The afterRefreshFilled() method only sets the minimum height for "blank" cells
+		// assertTrue(heights[1] >= 25, "cell is smaller than minimum height: " + heights[1]);
 		// "button" should be fully visible
 		Rectangle frameBounds = frame.getAbsoluteBounds();
 		Rectangle buttonBounds = button.getAbsoluteBounds();
