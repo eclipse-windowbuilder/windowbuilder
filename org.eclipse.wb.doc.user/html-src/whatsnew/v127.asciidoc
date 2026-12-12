@@ -1,0 +1,11 @@
+ifdef::env-github[]
+:imagesdir: ../../html/whatsnew
+endif::[]
+
+= What's New - v1.27.0
+
+The `wbp.burningwave.enabled` system property has been removed together with the BurningWave dependency. In order to
+access advanced Swing properties like e.g. `rootPaneCheckingEnabled`, the IDE needs to be started with the required
+`--add-opens` flags.
+
+What's new - xref:v126.adoc[*v1.26.0*]
