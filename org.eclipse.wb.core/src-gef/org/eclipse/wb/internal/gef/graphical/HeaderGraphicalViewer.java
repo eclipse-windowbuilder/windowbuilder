@@ -60,20 +60,20 @@ public class HeaderGraphicalViewer extends GraphicalViewer {
 
 	private void setHorizontallHook() {
 		// configure scrolling
-		m_mainViewer.m_canvas.getViewport().getHorizontalRangeModel().addPropertyChangeListener(event -> {
+		m_mainViewer.getControl().getViewport().getHorizontalRangeModel().addPropertyChangeListener(event -> {
 			if (RangeModel.PROPERTY_VALUE.equals(event.getPropertyName())) {
-				m_canvas.getViewport().getHorizontalRangeModel().setValue((int) event.getNewValue());
-				m_canvas.getViewport().getContents().repaint();
+				getControl().getViewport().getHorizontalRangeModel().setValue((int) event.getNewValue());
+				getControl().getViewport().getContents().repaint();
 			}
 		});
 	}
 
 	private void setVerticalHook() {
 		// configure scrolling
-		m_mainViewer.m_canvas.getViewport().getVerticalRangeModel().addPropertyChangeListener(event -> {
+		m_mainViewer.getControl().getViewport().getVerticalRangeModel().addPropertyChangeListener(event -> {
 			if (RangeModel.PROPERTY_VALUE.equals(event.getPropertyName())) {
-				m_canvas.getViewport().getVerticalRangeModel().setValue((int) event.getNewValue());
-				m_canvas.getViewport().getContents().repaint();
+				getControl().getViewport().getVerticalRangeModel().setValue((int) event.getNewValue());
+				getControl().getViewport().getContents().repaint();
 			}
 		});
 	}
