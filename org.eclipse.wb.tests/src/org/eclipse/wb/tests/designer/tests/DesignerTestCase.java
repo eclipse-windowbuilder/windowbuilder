@@ -440,6 +440,8 @@ public abstract class DesignerTestCase extends Assertions {
 			FilteredItemsSelectionDialog dialog = (FilteredItemsSelectionDialog) shellBot.widget.getData();
 			dialog.reloadCache(false, null);
 			dialog.refresh();
+			// refresh table items and button selection
+			waitEventLoop(10);
 		});
 		shell.button(buttonName).click();
 	}
