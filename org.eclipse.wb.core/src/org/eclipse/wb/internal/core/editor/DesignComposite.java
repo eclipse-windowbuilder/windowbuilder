@@ -36,6 +36,7 @@ import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.draw2d.ColorConstants;
 import org.eclipse.draw2d.Graphics;
 import org.eclipse.draw2d.Layer;
+import org.eclipse.gef.GraphicalEditPart;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.layout.FillLayout;
 import org.eclipse.swt.widgets.Composite;
@@ -155,14 +156,14 @@ public abstract class DesignComposite extends Composite {
 		// configure main GEF viewer
 		{
 			m_viewer = m_viewersComposite.getViewer();
-			m_viewer.getRootEditPart().getFigure().setBackgroundColor(ColorConstants.listBackground);
+			((GraphicalEditPart) m_viewer.getRootEditPart()).getFigure().setBackgroundColor(ColorConstants.listBackground);
 			m_viewer.setEditDomain(domain);
 			m_viewer.setEditPartFactory(EditPartFactory.INSTANCE);
 		}
 		// bind viewers
 		m_viewersComposite.bindViewers();
 		// add product layer
-		m_viewer.getRootEditPart().getFigure().add(new Layer() {
+		((GraphicalEditPart) m_viewer.getRootEditPart()).getFigure().add(new Layer() {
 			@Override
 			protected void paintClientArea(Graphics graphics) {
 				BrandingUtils.getBranding().paintBrandingOnCanvas(getClientArea(), graphics);
