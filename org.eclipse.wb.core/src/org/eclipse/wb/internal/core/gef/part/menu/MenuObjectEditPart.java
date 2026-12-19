@@ -19,6 +19,7 @@ import org.eclipse.wb.gef.graphical.DesignEditPart;
 import org.eclipse.wb.internal.core.model.menu.IMenuObjectInfo;
 import org.eclipse.wb.internal.core.model.menu.IMenuObjectListener;
 import org.eclipse.wb.internal.core.model.menu.MenuObjectInfoUtils;
+import org.eclipse.wb.internal.gef.core.EditDomain;
 import org.eclipse.wb.internal.gef.core.IActiveToolListener;
 
 import org.eclipse.gef.EditPart;
@@ -104,7 +105,7 @@ public abstract class MenuObjectEditPart extends DesignEditPart implements IMenu
 		if (isRootMenuEditPart()) {
 			createListeners();
 			getViewer().addSelectionChangedListener(m_selectionListener);
-			getViewer().getEditDomain().addActiveToolListener(m_activeToolListener);
+			((EditDomain) getViewer().getEditDomain()).addActiveToolListener(m_activeToolListener);
 			m_object.addListener(m_objectListener);
 		}
 	}
@@ -114,7 +115,7 @@ public abstract class MenuObjectEditPart extends DesignEditPart implements IMenu
 		// (see createListeners())
 		if (isRootMenuEditPart() && m_selectionListener != null) {
 			getViewer().removeSelectionChangedListener(m_selectionListener);
-			getViewer().getEditDomain().removeActiveToolListener(m_activeToolListener);
+			((EditDomain) getViewer().getEditDomain()).removeActiveToolListener(m_activeToolListener);
 			m_object.removeListener(m_objectListener);
 		}
 	}
