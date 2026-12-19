@@ -31,8 +31,8 @@ public class DesignerEditorContributor extends CompilationUnitEditorActionContri
 	@Override
 	public void setActiveEditor(IEditorPart part) {
 		super.setActiveEditor(part);
-		if (part != null) {
-			((DesignerEditor) part).activated();
+		if (part instanceof DesignerEditor editor) {
+			editor.activated();
 		}
 	}
 }
