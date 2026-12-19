@@ -36,7 +36,6 @@ import java.util.Collection;
  * @coverage gef.graphical
  */
 public class GraphicalViewer extends AbstractEditPartViewer implements org.eclipse.gef.GraphicalViewer {
-	protected final FigureCanvas m_canvas;
 	private final RootEditPart m_rootEditPart;
 	private EditEventManager m_eventManager;
 
@@ -62,13 +61,13 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	}
 
 	protected GraphicalViewer(FigureCanvas canvas) {
-		m_canvas = canvas;
+		setControl(canvas);
 		m_rootEditPart = new RootEditPart();
 		m_rootEditPart.setViewer(this);
 		m_rootEditPart.activate();
 		setRootEditPart(m_rootEditPart);
 		setKeyHandler(new DesignKeyHandler(this));
-		m_canvas.setContents(m_rootEditPart.getFigure());
+		getControl().setContents(m_rootEditPart.getFigure());
 	}
 
 	////////////////////////////////////////////////////////////////////////////
@@ -81,7 +80,7 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	 */
 	@Override
 	public FigureCanvas getControl() {
-		return m_canvas;
+		return (FigureCanvas) super.getControl();
 	}
 
 	/**
@@ -99,8 +98,8 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	@Override
 	public void setEditDomain(EditDomain domain) {
 		super.setEditDomain(domain);
-		m_eventManager = new EditEventManager(m_canvas, domain, this);
-		m_canvas.getLightweightSystem().setEventDispatcher(m_eventManager);
+		m_eventManager = new EditEventManager(getControl(), domain, this);
+		getControl().getLightweightSystem().setEventDispatcher(m_eventManager);
 	}
 
 	/**
@@ -165,7 +164,7 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 				return super.prune(figure);
 			}
 		}
-		IFigure figure = m_canvas.getLightweightSystem().getRootFigure().findFigureAt(location.x, location.y,
+		IFigure figure = getControl().getLightweightSystem().getRootFigure().findFigureAt(location.x, location.y,
 				new ConditionalTreeSearch(exclude));
 		EditPart editPart = null;
 		while (editPart == null && figure != null) {
@@ -204,7 +203,7 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	 */
 	private Handle findTargetHandle(String layerName, Point p) {
 		IFigure layerFigure = getRootEditPart().getLayer(layerName);
-		return (Handle) m_canvas.getLightweightSystem().getRootFigure().findFigureAt(p.x, p.y,
+		return (Handle) getControl().getLightweightSystem().getRootFigure().findFigureAt(p.x, p.y,
 				new TreeSearch() {
 			@Override
 			public boolean accept(IFigure figure) {
