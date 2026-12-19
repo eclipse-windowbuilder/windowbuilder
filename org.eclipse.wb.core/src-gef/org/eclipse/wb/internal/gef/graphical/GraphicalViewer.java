@@ -14,8 +14,6 @@ package org.eclipse.wb.internal.gef.graphical;
 
 import org.eclipse.wb.internal.core.gef.DesignKeyHandler;
 import org.eclipse.wb.internal.draw2d.FigureCanvas;
-import org.eclipse.wb.internal.draw2d.IRootFigure;
-import org.eclipse.wb.internal.draw2d.RootFigure;
 import org.eclipse.wb.internal.gef.core.AbstractEditPartViewer;
 
 import org.eclipse.draw2d.ExclusionSearch;
@@ -92,20 +90,6 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	@Override
 	public RootEditPart getRootEditPart() {
 		return m_rootEditPart;
-	}
-
-	/**
-	 * Returns root {@link IFigure} use for access to {@link Layer}'s.
-	 */
-	public final IRootFigure getRootFigure() {
-		return getRootFigureInternal();
-	}
-
-	/**
-	 * Internal access to original, internal root figure.
-	 */
-	protected final RootFigure getRootFigureInternal() {
-		return m_rootEditPart.getFigure();
 	}
 
 	/**
