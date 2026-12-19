@@ -23,6 +23,7 @@ import org.eclipse.draw2d.TreeSearch;
 import org.eclipse.draw2d.geometry.Point;
 import org.eclipse.gef.EditDomain;
 import org.eclipse.gef.EditPart;
+import org.eclipse.gef.GraphicalEditPart;
 import org.eclipse.gef.Handle;
 import org.eclipse.gef.LayerConstants;
 import org.eclipse.swt.SWT;
@@ -36,7 +37,6 @@ import java.util.Collection;
  * @coverage gef.graphical
  */
 public class GraphicalViewer extends AbstractEditPartViewer implements org.eclipse.gef.GraphicalViewer {
-	private final RootEditPart m_rootEditPart;
 	private EditEventManager m_eventManager;
 
 	////////////////////////////////////////////////////////////////////////////
@@ -62,12 +62,9 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 
 	protected GraphicalViewer(FigureCanvas canvas) {
 		setControl(canvas);
-		m_rootEditPart = new RootEditPart();
-		m_rootEditPart.setViewer(this);
-		m_rootEditPart.activate();
-		setRootEditPart(m_rootEditPart);
+		createDefaultRoot();
 		setKeyHandler(new DesignKeyHandler(this));
-		getControl().setContents(m_rootEditPart.getFigure());
+		getControl().setContents(((GraphicalEditPart) getRootEditPart()).getFigure());
 	}
 
 	////////////////////////////////////////////////////////////////////////////
@@ -81,14 +78,6 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	@Override
 	public FigureCanvas getControl() {
 		return (FigureCanvas) super.getControl();
-	}
-
-	/**
-	 * Returns root {@link EditPart}.
-	 */
-	@Override
-	public RootEditPart getRootEditPart() {
-		return m_rootEditPart;
 	}
 
 	/**
@@ -108,6 +97,13 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	@Override
 	public void setCursor(Cursor cursor) {
 		m_eventManager.setOverrideCursor(cursor);
+	}
+
+	/**
+	 * Creates the default root editpart. Called during construction.
+	 */
+	protected void createDefaultRoot() {
+		setRootEditPart(new RootEditPart());
 	}
 
 	////////////////////////////////////////////////////////////////////////////
@@ -140,7 +136,7 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 			final Collection<IFigure> exclude,
 			final Conditional conditional,
 			String layerName) {
-		IFigure layerFigure = getRootEditPart().getLayer(layerName);
+		IFigure layerFigure = ((RootEditPart) getRootEditPart()).getLayer(layerName);
 		class ConditionalTreeSearch extends ExclusionSearch {
 			ConditionalTreeSearch(Collection<IFigure> coll) {
 				super(coll);
@@ -202,7 +198,7 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	 * given location <code>(x, y)</code>.
 	 */
 	private Handle findTargetHandle(String layerName, Point p) {
-		IFigure layerFigure = getRootEditPart().getLayer(layerName);
+		IFigure layerFigure = ((RootEditPart) getRootEditPart()).getLayer(layerName);
 		return (Handle) getControl().getLightweightSystem().getRootFigure().findFigureAt(p.x, p.y,
 				new TreeSearch() {
 			@Override
