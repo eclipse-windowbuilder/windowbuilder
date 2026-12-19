@@ -122,6 +122,11 @@ public class RootEditPart extends DesignEditPart implements org.eclipse.gef.Root
 		return LayerManager.ID;
 	}
 
+	@Override
+	public RootEditPart getRoot() {
+		return this;
+	}
+
 	////////////////////////////////////////////////////////////////////////////
 	//
 	// IRootEditPart
