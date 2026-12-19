@@ -41,35 +41,32 @@ public class RootEditPart extends DesignEditPart implements org.eclipse.gef.Root
 
 	////////////////////////////////////////////////////////////////////////////
 	//
-	// Constructor
-	//
-	////////////////////////////////////////////////////////////////////////////
-	public RootEditPart() {
-		createLayers();
-	}
-
-	////////////////////////////////////////////////////////////////////////////
-	//
 	// Layer's
 	//
 	////////////////////////////////////////////////////////////////////////////
-	private void createLayers() {
-		getFigure().add(new Layer(), IEditPartViewer.PRIMARY_LAYER_SUB_1);
-		getFigure().add(new Layer(), LayerConstants.PRIMARY_LAYER);
-		getFigure().add(new Layer(), IEditPartViewer.HANDLE_LAYER_SUB_1);
-		getFigure().add(new Layer(), IEditPartViewer.HANDLE_LAYER_SUB_2);
-		getFigure().add(new Layer(), LayerConstants.HANDLE_LAYER);
-		getFigure().add(new Layer(), IEditPartViewer.HANDLE_LAYER_STATIC);
-		getFigure().add(new Layer(), IEditPartViewer.FEEDBACK_LAYER_SUB_1);
-		getFigure().add(new Layer(), IEditPartViewer.FEEDBACK_LAYER_SUB_2);
-		getFigure().add(new Layer(), LayerConstants.FEEDBACK_LAYER);
-		getFigure().add(new Layer(), IEditPartViewer.FEEDBACK_LAYER_ABV_1);
-		getFigure().add(new Layer(), IEditPartViewer.CLICKABLE_LAYER);
-		getFigure().add(new Layer(), IEditPartViewer.MENU_PRIMARY_LAYER);
-		getFigure().add(new Layer(), IEditPartViewer.MENU_HANDLE_LAYER);
-		getFigure().add(new Layer(), IEditPartViewer.MENU_HANDLE_LAYER_STATIC);
-		getFigure().add(new Layer(), IEditPartViewer.MENU_FEEDBACK_LAYER);
-		getFigure().add(new Layer(), IEditPartViewer.TOP_LAYER);
+
+	/**
+	 * Creates the top-most set of layers on the given layered pane
+	 *
+	 * @param layeredPane the parent for the created layers
+	 */
+	protected void createLayers(IFigure layeredPane) {
+		layeredPane.add(new Layer(), IEditPartViewer.PRIMARY_LAYER_SUB_1);
+		layeredPane.add(new Layer(), LayerConstants.PRIMARY_LAYER);
+		layeredPane.add(new Layer(), IEditPartViewer.HANDLE_LAYER_SUB_1);
+		layeredPane.add(new Layer(), IEditPartViewer.HANDLE_LAYER_SUB_2);
+		layeredPane.add(new Layer(), LayerConstants.HANDLE_LAYER);
+		layeredPane.add(new Layer(), IEditPartViewer.HANDLE_LAYER_STATIC);
+		layeredPane.add(new Layer(), IEditPartViewer.FEEDBACK_LAYER_SUB_1);
+		layeredPane.add(new Layer(), IEditPartViewer.FEEDBACK_LAYER_SUB_2);
+		layeredPane.add(new Layer(), LayerConstants.FEEDBACK_LAYER);
+		layeredPane.add(new Layer(), IEditPartViewer.FEEDBACK_LAYER_ABV_1);
+		layeredPane.add(new Layer(), IEditPartViewer.CLICKABLE_LAYER);
+		layeredPane.add(new Layer(), IEditPartViewer.MENU_PRIMARY_LAYER);
+		layeredPane.add(new Layer(), IEditPartViewer.MENU_HANDLE_LAYER);
+		layeredPane.add(new Layer(), IEditPartViewer.MENU_HANDLE_LAYER_STATIC);
+		layeredPane.add(new Layer(), IEditPartViewer.MENU_FEEDBACK_LAYER);
+		layeredPane.add(new Layer(), IEditPartViewer.TOP_LAYER);
 	}
 
 	////////////////////////////////////////////////////////////////////////////
@@ -109,7 +106,9 @@ public class RootEditPart extends DesignEditPart implements org.eclipse.gef.Root
 
 	@Override
 	protected IFigure createFigure() {
-		return new RootFigure();
+		IFigure rootFigure = new RootFigure();
+		createLayers(rootFigure);
+		return rootFigure;
 	}
 
 	@Override
