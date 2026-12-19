@@ -34,20 +34,6 @@ public abstract class EditPart extends org.eclipse.gef.editparts.AbstractEditPar
 
 	////////////////////////////////////////////////////////////////////////////
 	//
-	// Parent/Children
-	//
-	////////////////////////////////////////////////////////////////////////////
-	/**
-	 * Returns the parent <code>{@link EditPart}</code>. This method should only be called internally
-	 * or by helpers such as EditPolicies.
-	 */
-	@Override
-	public EditPart getParent() {
-		return (EditPart) super.getParent();
-	}
-
-	////////////////////////////////////////////////////////////////////////////
-	//
 	// Model
 	//
 	////////////////////////////////////////////////////////////////////////////
@@ -145,18 +131,6 @@ public abstract class EditPart extends org.eclipse.gef.editparts.AbstractEditPar
 		for (EditPart child : (List<EditPart>) getChildren()) {
 			child.refresh();
 		}
-	}
-
-	/**
-	 * Convenience method for returning the <code>{@link IEditPartViewer}</code> for this part.
-	 */
-	@Override
-	public IEditPartViewer getViewer() {
-		EditPart parent = getParent();
-		if (parent == null) {
-			return null;
-		}
-		return parent.getViewer();
 	}
 
 	/**
