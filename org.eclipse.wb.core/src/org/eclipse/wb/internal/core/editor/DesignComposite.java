@@ -155,14 +155,14 @@ public abstract class DesignComposite extends Composite {
 		// configure main GEF viewer
 		{
 			m_viewer = m_viewersComposite.getViewer();
-			m_viewer.getRootFigure().setBackgroundColor(ColorConstants.listBackground);
+			m_viewer.getRootEditPart().getFigure().setBackgroundColor(ColorConstants.listBackground);
 			m_viewer.setEditDomain(domain);
 			m_viewer.setEditPartFactory(EditPartFactory.INSTANCE);
 		}
 		// bind viewers
 		m_viewersComposite.bindViewers();
 		// add product layer
-		m_viewer.getRootFigure().add(new Layer() {
+		m_viewer.getRootEditPart().getFigure().add(new Layer() {
 			@Override
 			protected void paintClientArea(Graphics graphics) {
 				BrandingUtils.getBranding().paintBrandingOnCanvas(getClientArea(), graphics);

@@ -63,7 +63,7 @@ public class HeaderGraphicalViewer extends GraphicalViewer {
 		m_mainViewer.m_canvas.getViewport().getHorizontalRangeModel().addPropertyChangeListener(event -> {
 			if (RangeModel.PROPERTY_VALUE.equals(event.getPropertyName())) {
 				m_canvas.getViewport().getHorizontalRangeModel().setValue((int) event.getNewValue());
-				getRootFigureInternal().repaint();
+				m_canvas.getViewport().getContents().repaint();
 			}
 		});
 	}
@@ -73,7 +73,7 @@ public class HeaderGraphicalViewer extends GraphicalViewer {
 		m_mainViewer.m_canvas.getViewport().getVerticalRangeModel().addPropertyChangeListener(event -> {
 			if (RangeModel.PROPERTY_VALUE.equals(event.getPropertyName())) {
 				m_canvas.getViewport().getVerticalRangeModel().setValue((int) event.getNewValue());
-				getRootFigureInternal().repaint();
+				m_canvas.getViewport().getContents().repaint();
 			}
 		});
 	}
