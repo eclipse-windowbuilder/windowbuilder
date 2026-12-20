@@ -436,17 +436,19 @@ public abstract class DesignerTestCase extends Assertions {
 			SWTBotText filterText = shell.text();
 			filterText.setText(typeName);
 		}
-		// wait for table to be updated
+		// wait for all refresh jobs to finish
 		Object family = ReflectionUtils.getFieldOptObject(FilteredItemsSelectionDialog.class, "JOB_FAMILY");
-		if (family == null) { // introduced with 3.138
-			UIThreadRunnable.syncExec(() -> {
-				FilteredItemsSelectionDialog dialog = (FilteredItemsSelectionDialog) shellBot.widget.getData();
-				dialog.reloadCache(false, null);
-				dialog.refresh();
-			});
-		} else {
+		if (family != null) { // introduced with 3.138
 			Job.getJobManager().join(family, null);
+		} else {
+			UIThreadRunnable.syncExec(() -> waitEventLoop(5000));
 		}
+		// wait for table to be updated
+		UIThreadRunnable.syncExec(() -> {
+			FilteredItemsSelectionDialog dialog = (FilteredItemsSelectionDialog) shellBot.widget.getData();
+			dialog.reloadCache(false, null);
+			dialog.refresh();
+		});
 		shell.button(buttonName).click();
 	}
 
