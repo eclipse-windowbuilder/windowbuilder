@@ -21,6 +21,7 @@ import org.eclipse.wb.internal.core.utils.StringUtilities;
 import org.eclipse.wb.internal.core.utils.reflect.ReflectionUtils;
 import org.eclipse.wb.tests.designer.TestUtils;
 
+import org.eclipse.core.runtime.jobs.Job;
 import org.eclipse.jface.action.Action;
 import org.eclipse.jface.action.ActionContributionItem;
 import org.eclipse.jface.action.IAction;
@@ -427,7 +428,7 @@ public abstract class DesignerTestCase extends Assertions {
 	/**
 	 * Animates "Open type" dialog, set filter and waits for first result in types list.
 	 */
-	public static void animateOpenTypeSelection(SWTBot bot, String typeName, String buttonName) {
+	public static void animateOpenTypeSelection(SWTBot bot, String typeName, String buttonName) throws Exception {
 		SWTBotShell shellBot = bot.shell("Open type");
 		SWTBot shell = shellBot.bot();
 		// set filter
@@ -435,12 +436,17 @@ public abstract class DesignerTestCase extends Assertions {
 			SWTBotText filterText = shell.text();
 			filterText.setText(typeName);
 		}
-		// update table
-		UIThreadRunnable.syncExec(() -> {
-			FilteredItemsSelectionDialog dialog = (FilteredItemsSelectionDialog) shellBot.widget.getData();
-			dialog.reloadCache(false, null);
-			dialog.refresh();
-		});
+		// wait for table to be updated
+		Object family = ReflectionUtils.getFieldOptObject(FilteredItemsSelectionDialog.class, "JOB_FAMILY");
+		if (family == null) { // introduced with 3.138
+			UIThreadRunnable.syncExec(() -> {
+				FilteredItemsSelectionDialog dialog = (FilteredItemsSelectionDialog) shellBot.widget.getData();
+				dialog.reloadCache(false, null);
+				dialog.refresh();
+			});
+		} else {
+			Job.getJobManager().join(family, null);
+		}
 		shell.button(buttonName).click();
 	}
 

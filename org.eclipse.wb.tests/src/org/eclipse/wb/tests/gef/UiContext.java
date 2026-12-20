@@ -13,8 +13,15 @@
 package org.eclipse.wb.tests.gef;
 
 import org.eclipse.core.runtime.jobs.Job;
+import org.eclipse.swt.widgets.Composite;
+import org.eclipse.swt.widgets.Control;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Shell;
+import org.eclipse.swt.widgets.Table;
+import org.eclipse.swt.widgets.TableItem;
+import org.eclipse.swt.widgets.Tree;
+import org.eclipse.swt.widgets.TreeItem;
+import org.eclipse.swt.widgets.Widget;
 import org.eclipse.swtbot.swt.finder.SWTBot;
 import org.eclipse.swtbot.swt.finder.exceptions.WidgetNotFoundException;
 import org.eclipse.swtbot.swt.finder.finders.UIThreadRunnable;
@@ -73,7 +80,10 @@ public class UiContext {
 				// For debugging: Show all active shells
 				UIThreadRunnable.syncExec(() -> {
 					System.err.println("Active Shell:");
-					System.err.println(Display.getCurrent().getActiveShell());
+					Shell activeShell = Display.getCurrent().getActiveShell();
+					if (activeShell != null) {
+						printWidget(Display.getCurrent().getActiveShell(), 0);
+					}
 					System.err.println("Shells:");
 					for (Shell shell : Display.getCurrent().getShells()) {
 						System.err.println(shell);
@@ -111,6 +121,30 @@ public class UiContext {
 		}
 		while (m_display.readAndDispatch()) {
 			Thread.yield();
+		}
+	}
+
+	private void printWidget(Widget widget, int depth) {
+		System.err.println("\t".repeat(depth) + widget.toString());
+		if (widget instanceof Composite composite) {
+			for (Control child : composite.getChildren()) {
+				printWidget(child, depth + 1);
+			}
+		}
+		if (widget instanceof Tree tree) {
+			for (TreeItem child : tree.getItems()) {
+				printWidget(child, depth + 1);
+			}
+		}
+		if (widget instanceof TreeItem treeItem) {
+			for (TreeItem child : treeItem.getItems()) {
+				printWidget(child, depth + 1);
+			}
+		}
+		if (widget instanceof Table table) {
+			for (TableItem child : table.getItems()) {
+				printWidget(child, depth + 1);
+			}
 		}
 	}
 
