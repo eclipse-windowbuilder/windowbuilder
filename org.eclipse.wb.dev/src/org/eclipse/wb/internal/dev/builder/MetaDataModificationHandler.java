@@ -34,6 +34,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Comparator;
 import java.util.SortedSet;
 import java.util.TreeSet;
@@ -120,26 +121,31 @@ public final class MetaDataModificationHandler implements BuilderHandler {
 		return path.endsWith(".wbp-component.xml");
 	}
 
-	private static String getMetaDataCheckSum(IProject project) throws Exception {
-		MessageDigest algorithm = MessageDigest.getInstance("MD5");
-		// add files
-		SortedSet<IFile> files = getMetaDataFiles(project);
-		for (IFile file : files) {
-			byte[] bytes = getByteArray(file);
-			algorithm.update(bytes);
+	private static String getMetaDataCheckSum(IProject project) throws CoreException {
+		try {
+			MessageDigest algorithm = MessageDigest.getInstance("MD5");
+			// add files
+			SortedSet<IFile> files = getMetaDataFiles(project);
+			for (IFile file : files) {
+				byte[] bytes = getByteArray(file);
+				algorithm.update(bytes);
+			}
+			// return check sum as hex String
+			return getHexDigest(algorithm);
+		} catch (NoSuchAlgorithmException e) {
+			// MD5 should always exist
+			throw new RuntimeException(e.getMessage(), e);
 		}
-		// return check sum as hex String
-		return getHexDigest(algorithm);
 	}
 
-	private static byte[] getByteArray(IFile file) throws Exception {
+	private static byte[] getByteArray(IFile file) throws CoreException {
 		try (InputStream inputStream = file.getContents(true)) {
 			if (isTextFile(file)) {
 				return getTextFileBytes(inputStream);
 			}
 			return IOUtils.toByteArray(inputStream);
-		} catch (Throwable e) {
-			return new byte[0];
+		} catch (IOException e) {
+			throw new CoreException(Status.error(e.getMessage(), e));
 		}
 	}
 
@@ -149,7 +155,7 @@ public final class MetaDataModificationHandler implements BuilderHandler {
 		return normalizedContent.getBytes();
 	}
 
-	private static boolean isTextFile(IFile file) throws Exception {
+	private static boolean isTextFile(IFile file) throws CoreException {
 		IContentDescription contentDescription = file.getContentDescription();
 		if (contentDescription != null) {
 			IContentType contentType = contentDescription.getContentType();
@@ -203,7 +209,7 @@ public final class MetaDataModificationHandler implements BuilderHandler {
 		return hexString.toString();
 	}
 
-	private static String getCheckSum(IFile presentationsFile) throws Exception {
+	private static String getCheckSum(IFile presentationsFile) throws CoreException {
 		try (BufferedReader br = new BufferedReader(new InputStreamReader(presentationsFile.getContents(true)))) {
 			return br.readLine();
 		} catch (IOException e) {
