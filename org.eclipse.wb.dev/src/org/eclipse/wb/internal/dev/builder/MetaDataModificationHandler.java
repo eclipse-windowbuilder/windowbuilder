@@ -22,9 +22,11 @@ import org.eclipse.core.resources.IResourceDelta;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.Path;
+import org.eclipse.core.runtime.Platform;
 import org.eclipse.core.runtime.Status;
 import org.eclipse.core.runtime.content.IContentDescription;
 import org.eclipse.core.runtime.content.IContentType;
+import org.eclipse.core.runtime.content.IContentTypeManager;
 
 import org.apache.commons.io.IOUtils;
 
@@ -158,12 +160,10 @@ public final class MetaDataModificationHandler implements BuilderHandler {
 	private static boolean isTextFile(IFile file) throws CoreException {
 		IContentDescription contentDescription = file.getContentDescription();
 		if (contentDescription != null) {
+			IContentTypeManager manager = Platform.getContentTypeManager();
 			IContentType contentType = contentDescription.getContentType();
-			while (contentType != null) {
-				if ("org.eclipse.core.runtime.text".equals(contentType.getId())) {
-					return true;
-				}
-				contentType = contentType.getBaseType();
+			if (contentType != null) {
+				return contentType.isKindOf(manager.getContentType("org.eclipse.core.runtime.text"));
 			}
 		}
 		return false;
