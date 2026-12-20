@@ -19,8 +19,6 @@ import org.eclipse.core.resources.IFolder;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
 import org.eclipse.core.resources.IResourceDelta;
-import org.eclipse.core.resources.IResourceDeltaVisitor;
-import org.eclipse.core.resources.IResourceVisitor;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.Path;
@@ -55,31 +53,25 @@ public final class MetaDataModificationHandler implements BuilderHandler {
 	@Override
 	public void incrementalBuild(IResourceDelta delta, IProgressMonitor monitor) throws CoreException {
 		final AtomicBoolean done = new AtomicBoolean();
-		delta.accept(new IResourceDeltaVisitor() {
-			@Override
-			public boolean visit(IResourceDelta delta) throws CoreException {
-				if (!done.get()) {
-					IResource resource = delta.getResource();
-					boolean processed = processResource(resource);
-					done.set(processed);
-				}
-				return true;
+		delta.accept(element -> {
+			if (!done.get()) {
+				IResource resource = element.getResource();
+				boolean processed = processResource(resource);
+				done.set(processed);
 			}
+			return true;
 		});
 	}
 
 	@Override
 	public void fullBuild(IProject project, IProgressMonitor monitor) throws CoreException {
 		final AtomicBoolean done = new AtomicBoolean();
-		project.accept(new IResourceVisitor() {
-			@Override
-			public boolean visit(IResource resource) throws CoreException {
-				if (!done.get()) {
-					boolean processed = processResource(resource);
-					done.set(processed);
-				}
-				return true;
+		project.accept(resource -> {
+			if (!done.get()) {
+				boolean processed = processResource(resource);
+				done.set(processed);
 			}
+			return true;
 		});
 	}
 
@@ -189,15 +181,12 @@ public final class MetaDataModificationHandler implements BuilderHandler {
 				return file.getFullPath().toPortableString().toLowerCase();
 			}
 		});
-		metaDataFolder.accept(new IResourceVisitor() {
-			@Override
-			public boolean visit(IResource resource) throws CoreException {
-				if (isInterestingResource(resource)) {
-					IFile file = (IFile) resource;
-					files.add(file);
-				}
-				return true;
+		metaDataFolder.accept(resource -> {
+			if (isInterestingResource(resource)) {
+				IFile file = (IFile) resource;
+				files.add(file);
 			}
+			return true;
 		});
 		return files;
 	}
