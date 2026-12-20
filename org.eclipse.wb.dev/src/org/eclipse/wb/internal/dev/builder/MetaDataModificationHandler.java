@@ -41,6 +41,7 @@ import java.util.Comparator;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.stream.Collectors;
 
 /**
  * Handler that updates last modification time for for resources in <code>wbp-meta</code>.
@@ -152,9 +153,8 @@ public final class MetaDataModificationHandler implements BuilderHandler {
 	}
 
 	private static byte[] getTextFileBytes(InputStream inputStream) throws IOException {
-		String content = IOUtils.toString(inputStream);
-		String normalizedContent = content.replaceAll("\r\n", "\n");
-		return normalizedContent.getBytes();
+		BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
+		return br.lines().collect(Collectors.joining()).getBytes();
 	}
 
 	private static boolean isTextFile(IFile file) throws CoreException {
