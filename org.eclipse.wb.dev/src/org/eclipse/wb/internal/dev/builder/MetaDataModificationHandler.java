@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011, 2025 Google, Inc. and others.
+ * Copyright (c) 2011, 2026 Google, Inc. and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -24,6 +24,7 @@ import org.eclipse.core.resources.IResourceVisitor;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.Path;
+import org.eclipse.core.runtime.Status;
 import org.eclipse.core.runtime.content.IContentDescription;
 import org.eclipse.core.runtime.content.IContentType;
 
@@ -140,16 +141,13 @@ public final class MetaDataModificationHandler implements BuilderHandler {
 	}
 
 	private static byte[] getByteArray(IFile file) throws Exception {
-		InputStream inputStream = file.getContents(true);
-		try {
+		try (InputStream inputStream = file.getContents(true)) {
 			if (isTextFile(file)) {
 				return getTextFileBytes(inputStream);
 			}
 			return IOUtils.toByteArray(inputStream);
 		} catch (Throwable e) {
 			return new byte[0];
-		} finally {
-			IOUtils.closeQuietly(inputStream);
 		}
 	}
 
@@ -217,12 +215,10 @@ public final class MetaDataModificationHandler implements BuilderHandler {
 	}
 
 	private static String getCheckSum(IFile presentationsFile) throws Exception {
-		BufferedReader br =
-				new BufferedReader(new InputStreamReader(presentationsFile.getContents(true)));
-		try {
+		try (BufferedReader br = new BufferedReader(new InputStreamReader(presentationsFile.getContents(true)))) {
 			return br.readLine();
-		} finally {
-			IOUtils.closeQuietly(br);
+		} catch (IOException e) {
+			throw new CoreException(Status.error(e.getMessage(), e));
 		}
 	}
 
@@ -235,14 +231,10 @@ public final class MetaDataModificationHandler implements BuilderHandler {
 	 * Creates or modifies given {@link IFile} with given {@link InputStream}.
 	 */
 	public static void setFileContents(IFile file, InputStream inputStream) throws CoreException {
-		try {
-			if (file.exists()) {
-				file.setContents(inputStream, false, true, null);
-			} else {
-				file.create(inputStream, false, null);
-			}
-		} finally {
-			IOUtils.closeQuietly(inputStream);
+		if (file.exists()) {
+			file.setContents(inputStream, false, true, null);
+		} else {
+			file.create(inputStream, false, null);
 		}
 	}
 
@@ -250,7 +242,11 @@ public final class MetaDataModificationHandler implements BuilderHandler {
 	 * Creates or modifies given {@link IFile} with given {@link String}.
 	 */
 	public static void setFileContents(IFile file, String contents) throws CoreException {
-		InputStream inputStream = new ByteArrayInputStream(contents.getBytes());
-		setFileContents(file, inputStream);
+		try (InputStream inputStream = new ByteArrayInputStream(contents.getBytes())) {
+			setFileContents(file, inputStream);
+		} catch (IOException e) {
+			// Should never happen for ByteArrayInputStream
+			throw new RuntimeException(e.getMessage(), e);
+		}
 	}
 }
