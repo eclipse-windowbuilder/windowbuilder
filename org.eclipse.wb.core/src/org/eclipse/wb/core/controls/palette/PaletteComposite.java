@@ -19,11 +19,11 @@ import org.eclipse.wb.internal.core.editor.constants.CoreImages;
 import org.eclipse.wb.internal.core.utils.GenericsUtils;
 import org.eclipse.wb.internal.core.utils.ui.DrawUtils;
 import org.eclipse.wb.internal.draw2d.EventManager;
-import org.eclipse.wb.internal.draw2d.FigureCanvas;
 import org.eclipse.wb.internal.draw2d.RootFigure;
 
 import org.eclipse.draw2d.ColorConstants;
 import org.eclipse.draw2d.Figure;
+import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.draw2d.FigureUtilities;
 import org.eclipse.draw2d.Graphics;
 import org.eclipse.draw2d.IFigure;
@@ -159,10 +159,11 @@ public final class PaletteComposite extends Composite {
 		// prepare draw2d FigureCanvas
 		{
 			m_figureCanvas = new FigureCanvas(this, SWT.V_SCROLL);
+			m_eventManager = new EventManager(m_figureCanvas);
+			m_figureCanvas.getLightweightSystem().setEventDispatcher(m_eventManager);
 			m_figureCanvas.setContents(new RootFigure());
 			m_figureCanvas.getContents().setBackgroundColor(COLOR_PALETTE_BACKGROUND);
 			m_figureCanvas.getContents().setForegroundColor(COLOR_TEXT_ENABLED);
-			m_eventManager = (EventManager) m_figureCanvas.getContents().internalGetEventDispatcher();
 		}
 		// add palette figure (layer)
 		m_paletteFigure = new PaletteRootFigure();

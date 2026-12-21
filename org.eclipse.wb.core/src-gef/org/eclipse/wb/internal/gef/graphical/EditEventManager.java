@@ -13,8 +13,8 @@
 package org.eclipse.wb.internal.gef.graphical;
 
 import org.eclipse.wb.internal.draw2d.EventManager;
-import org.eclipse.wb.internal.draw2d.FigureCanvas;
 
+import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.gef.EditDomain;
 import org.eclipse.gef.EditPartViewer;
 import org.eclipse.swt.SWT;

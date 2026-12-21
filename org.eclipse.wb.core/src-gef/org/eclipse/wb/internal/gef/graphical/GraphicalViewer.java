@@ -13,10 +13,10 @@
 package org.eclipse.wb.internal.gef.graphical;
 
 import org.eclipse.wb.internal.core.gef.DesignKeyHandler;
-import org.eclipse.wb.internal.draw2d.FigureCanvas;
 import org.eclipse.wb.internal.gef.core.AbstractEditPartViewer;
 
 import org.eclipse.draw2d.ExclusionSearch;
+import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.Layer;
 import org.eclipse.draw2d.TreeSearch;
@@ -49,15 +49,7 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	}
 
 	public GraphicalViewer(Composite parent, int style) {
-		this(new FigureCanvas(parent, style) {
-			@Override
-			protected void setDefaultEventManager() {
-				/*
-				 * EventManager set during invoke setEditDomain() because before
-				 * FigureCanvas not create fully and not set EditDomain.
-				 */
-			}
-		});
+		this(new FigureCanvas(parent, style));
 	}
 
 	protected GraphicalViewer(FigureCanvas canvas) {

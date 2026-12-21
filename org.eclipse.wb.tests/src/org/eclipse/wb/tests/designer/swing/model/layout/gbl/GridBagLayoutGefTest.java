@@ -14,7 +14,6 @@ package org.eclipse.wb.tests.designer.swing.model.layout.gbl;
 
 import org.eclipse.wb.internal.core.utils.execution.ExecutionUtils;
 import org.eclipse.wb.internal.core.utils.execution.RunnableEx;
-import org.eclipse.wb.internal.draw2d.FigureCanvas;
 import org.eclipse.wb.internal.gef.graphical.GraphicalViewer;
 import org.eclipse.wb.internal.swing.model.component.ComponentInfo;
 import org.eclipse.wb.internal.swing.model.component.ContainerInfo;
@@ -26,6 +25,7 @@ import org.eclipse.wb.os.OSSupport;
 import org.eclipse.wb.tests.designer.swing.SwingGefTest;
 import org.eclipse.wb.tests.gef.GraphicalRobot;
 
+import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.geometry.Point;
 import org.eclipse.swt.graphics.Image;
