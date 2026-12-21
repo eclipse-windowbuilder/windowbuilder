@@ -52,7 +52,8 @@ public abstract class RequestTestCase extends GefTestCase {
 			}
 		};
 		// create viewer
-		m_viewer = new GraphicalViewer(m_shell);
+		m_viewer = new GraphicalViewer();
+		m_viewer.createControl(m_shell);
 		m_viewer.getControl().setSize(500, 400);
 		m_viewer.setEditDomain(m_domain);
 		// create sender

@@ -12,10 +12,7 @@
  *******************************************************************************/
 package org.eclipse.wb.internal.gef.graphical;
 
-import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.draw2d.RangeModel;
-import org.eclipse.swt.SWT;
-import org.eclipse.swt.widgets.Composite;
 
 /**
  * @author lobas_av
@@ -30,13 +27,7 @@ public class HeaderGraphicalViewer extends GraphicalViewer {
 	// Constructors
 	//
 	////////////////////////////////////////////////////////////////////////////
-	public HeaderGraphicalViewer(Composite parent, boolean horizontal) {
-		this(parent, SWT.NONE, horizontal);
-	}
-
-	public HeaderGraphicalViewer(Composite parent, int style, boolean horizontal) {
-		super(parent, style);
-		getControl().setScrollBarVisibility(FigureCanvas.NEVER);
+	public HeaderGraphicalViewer(boolean horizontal) {
 		m_horizontal = horizontal;
 	}
 
