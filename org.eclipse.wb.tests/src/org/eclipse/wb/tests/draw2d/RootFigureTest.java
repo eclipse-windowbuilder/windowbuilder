@@ -201,7 +201,7 @@ public class RootFigureTest extends Draw2dFigureTestCase {
 		// check add null Layer
 		assertThrows(NullPointerException.class, () -> testRoot.add(null));
 		//
-		assertEquals(0, testRoot.getLayers().size());
+		assertEquals(0, testRoot.getChildren().size());
 		//
 		// check add Layer
 		Layer layer0 = new Layer();
@@ -212,7 +212,7 @@ public class RootFigureTest extends Draw2dFigureTestCase {
 		actualLogger.assertEquals(expectedLogger);
 		//
 		assertSame(testRoot, layer0.getParent());
-		assertEquals(1, testRoot.getLayers().size());
+		assertEquals(1, testRoot.getChildren().size());
 		//
 		// check add Layer
 		Layer layer1 = new Layer();
@@ -223,11 +223,11 @@ public class RootFigureTest extends Draw2dFigureTestCase {
 		actualLogger.assertEquals(expectedLogger);
 		//
 		assertSame(testRoot, layer1.getParent());
-		assertEquals(2, testRoot.getLayers().size());
+		assertEquals(2, testRoot.getChildren().size());
 		//
 		// check child order
-		assertSame(layer0, testRoot.getLayers().get(0));
-		assertSame(layer1, testRoot.getLayers().get(1));
+		assertSame(layer0, testRoot.getChildren().get(0));
+		assertSame(layer1, testRoot.getChildren().get(1));
 		//
 		// check work getLayer()
 		assertSame(layer0, testRoot.getLayer("Main"));
@@ -264,7 +264,7 @@ public class RootFigureTest extends Draw2dFigureTestCase {
 		actualLogger.assertEquals(expectedLogger);
 		//
 		assertNull(layer0.getParent());
-		assertEquals(1, testRoot.getLayers().size());
+		assertEquals(1, testRoot.getChildren().size());
 		assertNull(testRoot.getLayer("Feedback"));
 		//
 		// check work removeLayer(String)
@@ -275,7 +275,7 @@ public class RootFigureTest extends Draw2dFigureTestCase {
 		actualLogger.assertEquals(expectedLogger);
 		//
 		assertNull(layer0.getParent());
-		assertEquals(0, testRoot.getLayers().size());
+		assertEquals(0, testRoot.getChildren().size());
 		assertNull(testRoot.getLayer("feedback"));
 	}
 

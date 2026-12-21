@@ -42,7 +42,7 @@ public abstract class CustomTooltipProvider implements ICustomTooltipProvider {
 		m_canvas.addListener(SWT.MouseDown, site.getHideListener());
 		m_canvas.addListener(SWT.MouseExit, site.getHideListener());
 		//
-		RootFigure rootFigure = (RootFigure) m_canvas.getContents();
+		IFigure rootFigure = m_canvas.getContents();
 		rootFigure.setForegroundColor(parent.getForeground());
 		rootFigure.setBackgroundColor(parent.getBackground());
 		//
