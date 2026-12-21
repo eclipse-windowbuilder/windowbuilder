@@ -19,16 +19,19 @@ import org.eclipse.draw2d.ExclusionSearch;
 import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.Layer;
+import org.eclipse.draw2d.LightweightSystem;
 import org.eclipse.draw2d.TreeSearch;
 import org.eclipse.draw2d.geometry.Point;
 import org.eclipse.gef.EditDomain;
 import org.eclipse.gef.EditPart;
+import org.eclipse.gef.EditPartViewer;
 import org.eclipse.gef.GraphicalEditPart;
 import org.eclipse.gef.Handle;
 import org.eclipse.gef.LayerConstants;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.graphics.Cursor;
 import org.eclipse.swt.widgets.Composite;
+import org.eclipse.swt.widgets.Control;
 
 import java.util.Collection;
 
@@ -44,19 +47,9 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	// Constructors
 	//
 	////////////////////////////////////////////////////////////////////////////
-	public GraphicalViewer(Composite parent) {
-		this(parent, SWT.H_SCROLL | SWT.V_SCROLL);
-	}
-
-	public GraphicalViewer(Composite parent, int style) {
-		this(new FigureCanvas(parent, style));
-	}
-
-	protected GraphicalViewer(FigureCanvas canvas) {
-		setControl(canvas);
+	public GraphicalViewer() {
 		createDefaultRoot();
 		setKeyHandler(new DesignKeyHandler(this));
-		getControl().setContents(((GraphicalEditPart) getRootEditPart()).getFigure());
 	}
 
 	////////////////////////////////////////////////////////////////////////////
@@ -92,10 +85,28 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	}
 
 	/**
+	 * @see EditPartViewer#createControl(Composite)
+	 */
+	@Override
+	public final Control createControl(Composite parent) {
+		FigureCanvas control = new FigureCanvas(parent, SWT.H_SCROLL | SWT.V_SCROLL);
+		setControl(control);
+		hookRootFigure();
+		return getControl();
+	}
+
+	/**
 	 * Creates the default root editpart. Called during construction.
 	 */
 	protected void createDefaultRoot() {
 		setRootEditPart(new RootEditPart());
+	}
+
+	/**
+	 * Hook the root figure into this viewer's {@link LightweightSystem}.
+	 */
+	protected void hookRootFigure() {
+		getControl().setContents(((GraphicalEditPart) getRootEditPart()).getFigure());
 	}
 
 	////////////////////////////////////////////////////////////////////////////

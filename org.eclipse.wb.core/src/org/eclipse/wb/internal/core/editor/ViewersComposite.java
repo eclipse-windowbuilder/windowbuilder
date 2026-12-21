@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011 Google, Inc.
+ * Copyright (c) 2011, 2026 Google, Inc. and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -21,6 +21,7 @@ import org.eclipse.wb.internal.gef.graphical.GraphicalViewer;
 import org.eclipse.wb.internal.gef.graphical.HeaderGraphicalViewer;
 
 import org.eclipse.draw2d.ColorConstants;
+import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.graphics.GC;
 import org.eclipse.swt.graphics.Rectangle;
@@ -50,9 +51,14 @@ public final class ViewersComposite extends Composite {
 	public ViewersComposite(Composite parent, int style) {
 		super(parent, style);
 		// create header viewers
-		m_horizontalViewer = new HeaderGraphicalViewer(this, true);
-		m_verticalViewer = new HeaderGraphicalViewer(this, false);
-		m_viewer = new GraphicalViewer(this);
+		m_horizontalViewer = new HeaderGraphicalViewer(true);
+		m_horizontalViewer.createControl(this);
+		m_horizontalViewer.getControl().setScrollBarVisibility(FigureCanvas.NEVER);
+		m_verticalViewer = new HeaderGraphicalViewer(false);
+		m_verticalViewer.createControl(this);
+		m_verticalViewer.getControl().setScrollBarVisibility(FigureCanvas.NEVER);
+		m_viewer = new GraphicalViewer();
+		m_viewer.createControl(this);
 		// add listeners
 		{
 			addListener(SWT.Resize, new Listener() {
