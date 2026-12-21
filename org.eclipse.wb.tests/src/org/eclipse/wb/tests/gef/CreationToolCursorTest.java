@@ -450,6 +450,8 @@ public class CreationToolCursorTest extends GefCursorTestCase {
 			m_sender.click(60, 60, 1);
 			//
 			expectedLogger.setCursor(null);
+			expectedLogger.setCursor(CURSOR_NO());
+			expectedLogger.setCursor(null);
 			//
 			m_actualLogger.assertEquals(expectedLogger);
 		}
