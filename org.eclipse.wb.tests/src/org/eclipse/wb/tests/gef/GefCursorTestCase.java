@@ -115,7 +115,7 @@ public abstract class GefCursorTestCase extends GefTestCase {
 	private static final class TestGraphicalViewer extends GraphicalViewer {
 		protected TestGraphicalViewer(Shell parent, final CursorLogger actualLogger) {
 			super();
-			setControl(new FigureCanvas(parent, SWT.H_SCROLL | SWT.V_SCROLL) {
+			setControl(new FigureCanvas(parent, SWT.H_SCROLL | SWT.V_SCROLL, getLightweightSystem()) {
 				@Override
 				public void setCursor(Cursor cursor) {
 					actualLogger.setCursor(cursor);

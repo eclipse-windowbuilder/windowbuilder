@@ -12,10 +12,11 @@
  *******************************************************************************/
 package org.eclipse.wb.internal.gef.graphical;
 
+import org.eclipse.wb.gef.core.CompoundConditional;
 import org.eclipse.wb.gef.core.IEditPartViewer;
+import org.eclipse.wb.gef.core.LayerConditional;
 import org.eclipse.wb.internal.core.gef.DesignKeyHandler;
 
-import org.eclipse.draw2d.ExclusionSearch;
 import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.Layer;
@@ -138,38 +139,27 @@ public class GraphicalViewer extends ScrollingGraphicalViewer implements IEditPa
 			final Collection<IFigure> exclude,
 			final Conditional conditional,
 			String layerName) {
-		IFigure layerFigure = ((org.eclipse.wb.internal.gef.graphical.RootEditPart) getRootEditPart()).getLayer(layerName);
-		class ConditionalTreeSearch extends ExclusionSearch {
-			ConditionalTreeSearch(Collection<IFigure> coll) {
-				super(coll);
-			}
-
-			@Override
-			public boolean accept(IFigure figure) {
-				EditPart editpart = null;
-				while (editpart == null && figure != null) {
-					editpart = getVisualPartMap().get(figure);
-					figure = figure.getParent();
-				}
-				return editpart != null && (conditional == null || conditional.evaluate(editpart));
-			}
-
-			@Override
-			public boolean prune(IFigure figure) {
-				if (figure instanceof Layer && !(figure instanceof LayeredPane)) {
-					return !figure.equals(layerFigure);
-				}
-				return super.prune(figure);
-			}
-		}
-		IFigure figure = getControl().getLightweightSystem().getRootFigure().findFigureAt(location.x, location.y,
-				new ConditionalTreeSearch(exclude));
-		EditPart editPart = null;
-		while (editPart == null && figure != null) {
-			editPart = getVisualPartMap().get(figure);
-			figure = figure.getParent();
+		EditPart editPart = super.findObjectAtExcluding(location, exclude, getCompoundConditional(conditional, layerName));
+		if (editPart == getContents()) {
+			return null;
 		}
 		return editPart;
+	}
+
+	/**
+	 * Adapts the given conditional to only accept edit-parts whose figure is a
+	 * descendant of the layer with the specified name.
+	 *
+	 * @param conditional The original conditional. May be {@code null}.
+	 * @param layerName   The name of the layer for filtering the edit-parts.
+	 * @return The compound conditional.
+	 */
+	private Conditional getCompoundConditional(Conditional conditional, String layerName) {
+		Layer layer = (Layer) getLayerManager().getLayer(layerName);
+		CompoundConditional compoundConditional = new CompoundConditional();
+		compoundConditional.add(new LayerConditional(layer));
+		compoundConditional.add(conditional);
+		return compoundConditional;
 	}
 
 	/**
