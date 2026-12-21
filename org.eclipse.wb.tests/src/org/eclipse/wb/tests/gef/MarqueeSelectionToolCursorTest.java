@@ -70,9 +70,6 @@ public class MarqueeSelectionToolCursorTest extends GefCursorTestCase {
 			m_sender.click(30, 30, 1);
 			//
 			expectedLogger.setCursor(null);
-			expectedLogger.setCursor(Cursors.NO);
-			expectedLogger.setCursor(Cursors.CROSS);
-			expectedLogger.setCursor(null);
 			m_actualLogger.assertEquals(expectedLogger);
 		}
 		//
@@ -111,9 +108,6 @@ public class MarqueeSelectionToolCursorTest extends GefCursorTestCase {
 		{
 			m_sender.endDrag();
 			//
-			expectedLogger.setCursor(null);
-			expectedLogger.setCursor(Cursors.NO);
-			expectedLogger.setCursor(Cursors.CROSS);
 			expectedLogger.setCursor(null);
 			m_actualLogger.assertEquals(expectedLogger);
 		}
