@@ -44,8 +44,10 @@ public class MenuImageFigure extends MenuFigure {
 	@Override
 	protected void paintFigure(Graphics graphics) {
 		ImageDescriptor imageDescriptor = m_menu.getImageDescriptor();
-		Image image = imageDescriptor.createImage();
-		graphics.drawImage(image, bounds.x, bounds.y);
-		image.dispose();
+		if (imageDescriptor != null) {
+			Image image = imageDescriptor.createImage();
+			graphics.drawImage(image, bounds.x, bounds.y);
+			image.dispose();
+		}
 	}
 }
