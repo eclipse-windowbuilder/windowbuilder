@@ -19,6 +19,7 @@ import org.eclipse.wb.tests.gef.TestLogger;
 import org.eclipse.draw2d.Figure;
 import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.draw2d.Layer;
+import org.eclipse.draw2d.LayeredPane;
 import org.eclipse.draw2d.MouseEvent;
 import org.eclipse.draw2d.MouseListener;
 import org.eclipse.draw2d.MouseMotionListener;
@@ -114,8 +115,8 @@ public class FigureEventTest extends Draw2dFigureTestCase {
 		listener.addFigure(figure21);
 		listener.addFigure(figure22);
 		//
-		((RootFigure) m_canvas.getContents()).add(layer1, "1");
-		((RootFigure) m_canvas.getContents()).add(layer2, "2");
+		((LayeredPane) m_canvas.getContents()).add(layer1, "1");
+		((LayeredPane) m_canvas.getContents()).add(layer2, "2");
 		m_shell.setSize(500, 400);
 		//
 		TestLogger expectedLogger = new TestLogger();

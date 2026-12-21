@@ -19,6 +19,7 @@ import org.eclipse.draw2d.ExclusionSearch;
 import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.Layer;
+import org.eclipse.draw2d.LayeredPane;
 import org.eclipse.draw2d.TreeSearch;
 import org.eclipse.draw2d.geometry.Point;
 import org.eclipse.gef.EditDomain;
@@ -149,7 +150,7 @@ public class GraphicalViewer extends ScrollingGraphicalViewer implements IEditPa
 
 			@Override
 			public boolean prune(IFigure figure) {
-				if (figure instanceof Layer) {
+				if (figure instanceof Layer && !(figure instanceof LayeredPane)) {
 					return !figure.equals(layerFigure);
 				}
 				return super.prune(figure);
@@ -203,7 +204,7 @@ public class GraphicalViewer extends ScrollingGraphicalViewer implements IEditPa
 
 			@Override
 			public boolean prune(IFigure figure) {
-				return figure instanceof Layer && !figure.equals(layerFigure);
+				return figure instanceof Layer && !(figure instanceof LayeredPane) && !figure.equals(layerFigure);
 			}
 		});
 	}

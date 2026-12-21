@@ -18,6 +18,7 @@ import org.eclipse.wb.internal.draw2d.RootFigure;
 
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.Layer;
+import org.eclipse.draw2d.LayeredPane;
 import org.eclipse.gef.DragTracker;
 import org.eclipse.gef.EditPart;
 import org.eclipse.gef.EditPartViewer;
@@ -112,8 +113,8 @@ public class RootEditPart extends DesignEditPart implements org.eclipse.gef.Root
 	}
 
 	@Override
-	public RootFigure getFigure() {
-		return (RootFigure) super.getFigure();
+	public LayeredPane getFigure() {
+		return (LayeredPane) super.getFigure();
 	}
 
 	@Override
@@ -150,8 +151,8 @@ public class RootEditPart extends DesignEditPart implements org.eclipse.gef.Root
 			// remove content
 			removeChild(m_contentEditPart);
 			// clear all layers
-			for (Layer layer : getFigure().getLayers()) {
-				layer.removeAll();
+			for (IFigure layer : getFigure().getChildren()) {
+				((Layer) layer).removeAll();
 			}
 		}
 		//

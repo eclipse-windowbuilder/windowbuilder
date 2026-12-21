@@ -12,26 +12,19 @@
  *******************************************************************************/
 package org.eclipse.wb.internal.draw2d;
 
-import org.eclipse.draw2d.Figure;
 import org.eclipse.draw2d.IFigure;
-import org.eclipse.draw2d.Layer;
+import org.eclipse.draw2d.LayeredPane;
 import org.eclipse.draw2d.StackLayout;
 import org.eclipse.draw2d.geometry.Dimension;
 import org.eclipse.draw2d.geometry.Point;
 import org.eclipse.draw2d.geometry.Rectangle;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 /**
  * @author lobas_av
  * @coverage gef.draw2d
  */
-public class RootFigure extends Figure implements IRootFigure {
+public class RootFigure extends LayeredPane {
 	private Dimension m_preferredSize;
-	private Map<Object, Layer> m_nameToLayer = new HashMap<>();
 
 	////////////////////////////////////////////////////////////////////////////
 	//
@@ -59,7 +52,7 @@ public class RootFigure extends Figure implements IRootFigure {
 			// calculate preferred size
 			Rectangle preferred = new Rectangle();
 			// layer's loop
-			for (Layer layer : getLayers()) {
+			for (IFigure layer : getChildren()) {
 				// figure's loop
 				for (IFigure figure : layer.getChildren()) {
 					if (figure.isVisible()) {
@@ -99,59 +92,5 @@ public class RootFigure extends Figure implements IRootFigure {
 	public void invalidate() {
 		m_preferredSize = null;
 		super.invalidate();
-	}
-
-	////////////////////////////////////////////////////////////////////////////
-	//
-	// Layer's
-	//
-	////////////////////////////////////////////////////////////////////////////
-	/**
-	 * Adds the given layer as a child of this {@link IRootFigure}.
-	 */
-	@Override
-	public void add(IFigure figure, Object constraints, int index) {
-		if (figure instanceof Layer layerFigure) {
-			m_nameToLayer.put(constraints, layerFigure);
-		}
-		super.add(figure, constraints, index);
-	}
-
-	/**
-	 * Returns the layer identified by the <code>name</code> given in the input.
-	 */
-	@Override
-	public Layer getLayer(String name) {
-		return m_nameToLayer.get(name);
-	}
-
-	/**
-	 * Return all layer's from this {@link IRootFigure}.
-	 */
-	@Override
-	public List<Layer> getLayers() {
-		List<Layer> layers = new ArrayList<>();
-		for (IFigure childFigure : getChildren()) {
-			layers.add((Layer) childFigure);
-		}
-		return layers;
-	}
-
-	/**
-	 * Removes the given layer from this {@link IRootFigure}.
-	 */
-	@Override
-	public void remove(IFigure figure) {
-		m_nameToLayer.values().remove(figure);
-		super.remove(figure);
-	}
-
-	/**
-	 * Remove all layer's from this {@link IRootFigure}.
-	 */
-	@Override
-	public void removeAll() {
-		m_nameToLayer = new HashMap<>();
-		super.removeAll();
 	}
 }
