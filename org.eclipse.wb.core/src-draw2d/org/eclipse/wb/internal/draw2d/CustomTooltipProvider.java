@@ -14,6 +14,7 @@ package org.eclipse.wb.internal.draw2d;
 
 import org.eclipse.wb.internal.core.utils.ui.GridDataFactory;
 
+import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.Layer;
 import org.eclipse.swt.SWT;

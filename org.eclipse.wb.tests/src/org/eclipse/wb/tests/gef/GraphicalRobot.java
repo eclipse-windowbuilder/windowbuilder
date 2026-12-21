@@ -19,7 +19,6 @@ import org.eclipse.wb.gef.core.tools.PasteTool;
 import org.eclipse.wb.gef.graphical.handles.MoveHandle;
 import org.eclipse.wb.gef.graphical.tools.ResizeTracker;
 import org.eclipse.wb.internal.core.utils.reflect.ReflectionUtils;
-import org.eclipse.wb.internal.draw2d.FigureCanvas;
 import org.eclipse.wb.internal.gef.core.EditDomain;
 import org.eclipse.wb.internal.gef.graphical.GraphicalViewer;
 import org.eclipse.wb.tests.utils.AbsoluteCreationTool;
@@ -27,6 +26,7 @@ import org.eclipse.wb.tests.utils.AbsolutePasteTool;
 import org.eclipse.wb.tests.utils.AbsoluteSelectionTool;
 import org.eclipse.wb.tests.utils.AutoScroller;
 
+import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.Layer;
 import org.eclipse.draw2d.Polyline;

@@ -21,10 +21,10 @@ import org.eclipse.wb.internal.core.gef.policy.nonvisual.NonVisualLayoutEditPoli
 import org.eclipse.wb.internal.core.model.DesignRootObject;
 import org.eclipse.wb.internal.core.model.broadcast.BroadcastConstants;
 import org.eclipse.wb.internal.core.model.nonvisual.NonVisualBeanInfo;
-import org.eclipse.wb.internal.draw2d.FigureCanvas;
 
 import org.eclipse.draw2d.Border;
 import org.eclipse.draw2d.Figure;
+import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.MarginBorder;
 import org.eclipse.draw2d.XYLayout;

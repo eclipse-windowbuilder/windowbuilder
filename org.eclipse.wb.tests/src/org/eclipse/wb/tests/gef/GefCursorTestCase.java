@@ -17,11 +17,11 @@ import org.eclipse.wb.gef.graphical.handles.MoveHandle;
 import org.eclipse.wb.gef.graphical.policies.LayoutEditPolicy;
 import org.eclipse.wb.gef.graphical.policies.SelectionEditPolicy;
 import org.eclipse.wb.gef.graphical.tools.ResizeTracker;
-import org.eclipse.wb.internal.draw2d.FigureCanvas;
 import org.eclipse.wb.internal.gef.core.EditDomain;
 import org.eclipse.wb.internal.gef.graphical.GraphicalViewer;
 
 import org.eclipse.draw2d.Figure;
+import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.draw2d.PositionConstants;
 import org.eclipse.draw2d.geometry.Rectangle;
 import org.eclipse.gef.EditPart;
@@ -115,10 +115,6 @@ public abstract class GefCursorTestCase extends GefTestCase {
 	private static final class TestGraphicalViewer extends GraphicalViewer {
 		protected TestGraphicalViewer(Shell parent, final CursorLogger actualLogger) {
 			super(new FigureCanvas(parent, SWT.H_SCROLL | SWT.V_SCROLL) {
-				@Override
-				protected void setDefaultEventManager() {
-				}
-
 				@Override
 				public void setCursor(Cursor cursor) {
 					actualLogger.setCursor(cursor);
