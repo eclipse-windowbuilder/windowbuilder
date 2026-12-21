@@ -13,7 +13,6 @@
 package org.eclipse.wb.internal.draw2d;
 
 import org.eclipse.draw2d.IFigure;
-import org.eclipse.swt.SWT;
 import org.eclipse.swt.widgets.Composite;
 
 /**
@@ -30,7 +29,7 @@ public class FigureCanvas extends org.eclipse.draw2d.FigureCanvas {
 	//
 	////////////////////////////////////////////////////////////////////////////
 	public FigureCanvas(Composite parent, int style) {
-		super(parent, style | SWT.DOUBLE_BUFFERED);
+		super(parent, style);
 		setDefaultEventManager();
 	}
 
