@@ -12,26 +12,22 @@
  *******************************************************************************/
 package org.eclipse.wb.internal.gef.graphical;
 
+import org.eclipse.wb.gef.core.IEditPartViewer;
 import org.eclipse.wb.internal.core.gef.DesignKeyHandler;
-import org.eclipse.wb.internal.gef.core.AbstractEditPartViewer;
 
 import org.eclipse.draw2d.ExclusionSearch;
 import org.eclipse.draw2d.FigureCanvas;
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.Layer;
-import org.eclipse.draw2d.LightweightSystem;
 import org.eclipse.draw2d.TreeSearch;
 import org.eclipse.draw2d.geometry.Point;
 import org.eclipse.gef.EditDomain;
 import org.eclipse.gef.EditPart;
-import org.eclipse.gef.EditPartViewer;
-import org.eclipse.gef.GraphicalEditPart;
 import org.eclipse.gef.Handle;
 import org.eclipse.gef.LayerConstants;
-import org.eclipse.swt.SWT;
+import org.eclipse.gef.RootEditPart;
+import org.eclipse.gef.ui.parts.ScrollingGraphicalViewer;
 import org.eclipse.swt.graphics.Cursor;
-import org.eclipse.swt.widgets.Composite;
-import org.eclipse.swt.widgets.Control;
 
 import java.util.Collection;
 
@@ -39,7 +35,7 @@ import java.util.Collection;
  * @author lobas_av
  * @coverage gef.graphical
  */
-public class GraphicalViewer extends AbstractEditPartViewer implements org.eclipse.gef.GraphicalViewer {
+public class GraphicalViewer extends ScrollingGraphicalViewer implements IEditPartViewer {
 	private EditEventManager m_eventManager;
 
 	////////////////////////////////////////////////////////////////////////////
@@ -48,7 +44,6 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	//
 	////////////////////////////////////////////////////////////////////////////
 	public GraphicalViewer() {
-		createDefaultRoot();
 		setKeyHandler(new DesignKeyHandler(this));
 	}
 
@@ -76,6 +71,11 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 		getControl().getLightweightSystem().setEventDispatcher(m_eventManager);
 	}
 
+	@Override
+	public org.eclipse.wb.internal.gef.core.EditDomain getEditDomain() {
+		return (org.eclipse.wb.internal.gef.core.EditDomain) super.getEditDomain();
+	}
+
 	/**
 	 * Set the Cursor.
 	 */
@@ -85,28 +85,20 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	}
 
 	/**
-	 * @see EditPartViewer#createControl(Composite)
-	 */
-	@Override
-	public final Control createControl(Composite parent) {
-		FigureCanvas control = new FigureCanvas(parent, SWT.H_SCROLL | SWT.V_SCROLL);
-		setControl(control);
-		hookRootFigure();
-		return getControl();
-	}
-
-	/**
 	 * Creates the default root editpart. Called during construction.
 	 */
+	@Override
 	protected void createDefaultRoot() {
-		setRootEditPart(new RootEditPart());
+		setRootEditPart(new org.eclipse.wb.internal.gef.graphical.RootEditPart());
 	}
 
 	/**
-	 * Hook the root figure into this viewer's {@link LightweightSystem}.
+	 * Set input model for this viewer.
 	 */
-	protected void hookRootFigure() {
-		getControl().setContents(((GraphicalEditPart) getRootEditPart()).getFigure());
+	public void setInput(Object model) {
+		RootEditPart rootEditPart = getRootEditPart();
+		EditPart contentEditPart = getEditPartFactory().createEditPart(rootEditPart, model);
+		rootEditPart.setContents(contentEditPart);
 	}
 
 	////////////////////////////////////////////////////////////////////////////
@@ -139,7 +131,7 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 			final Collection<IFigure> exclude,
 			final Conditional conditional,
 			String layerName) {
-		IFigure layerFigure = ((RootEditPart) getRootEditPart()).getLayer(layerName);
+		IFigure layerFigure = ((org.eclipse.wb.internal.gef.graphical.RootEditPart) getRootEditPart()).getLayer(layerName);
 		class ConditionalTreeSearch extends ExclusionSearch {
 			ConditionalTreeSearch(Collection<IFigure> coll) {
 				super(coll);
@@ -201,7 +193,7 @@ public class GraphicalViewer extends AbstractEditPartViewer implements org.eclip
 	 * given location <code>(x, y)</code>.
 	 */
 	private Handle findTargetHandle(String layerName, Point p) {
-		IFigure layerFigure = ((RootEditPart) getRootEditPart()).getLayer(layerName);
+		IFigure layerFigure = ((org.eclipse.wb.internal.gef.graphical.RootEditPart) getRootEditPart()).getLayer(layerName);
 		return (Handle) getControl().getLightweightSystem().getRootFigure().findFigureAt(p.x, p.y,
 				new TreeSearch() {
 			@Override

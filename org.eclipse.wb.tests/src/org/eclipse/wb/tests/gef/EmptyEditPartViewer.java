@@ -12,23 +12,17 @@
  *******************************************************************************/
 package org.eclipse.wb.tests.gef;
 
-import org.eclipse.wb.gef.core.IEditPartFactory;
 import org.eclipse.wb.gef.core.IEditPartViewer;
-import org.eclipse.wb.internal.gef.core.AbstractEditPartViewer;
 import org.eclipse.wb.internal.gef.core.EditDomain;
 
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.geometry.Point;
 import org.eclipse.gef.EditPart;
-import org.eclipse.gef.RootEditPart;
-import org.eclipse.jface.action.MenuManager;
-import org.eclipse.jface.viewers.ISelection;
-import org.eclipse.jface.viewers.ISelectionChangedListener;
-import org.eclipse.swt.graphics.Cursor;
+import org.eclipse.gef.ui.parts.AbstractEditPartViewer;
+import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Control;
 
 import java.util.Collection;
-import java.util.List;
 
 /**
  * @author lobas_av
@@ -36,18 +30,6 @@ import java.util.List;
  */
 public class EmptyEditPartViewer extends AbstractEditPartViewer implements IEditPartViewer {
 	private final EditDomain m_editDomain = new EditDomain();
-
-	@Override
-	public void appendSelection(EditPart part) {
-	}
-
-	@Override
-	public void deselect(EditPart part) {
-	}
-
-	@Override
-	public void deselectAll() {
-	}
 
 	@Override
 	public EditPart findObjectAtExcluding(Point location,
@@ -66,61 +48,12 @@ public class EmptyEditPartViewer extends AbstractEditPartViewer implements IEdit
 	}
 
 	@Override
-	public Control getControl() {
-		return null;
-	}
-
-	@Override
 	public EditDomain getEditDomain() {
 		return m_editDomain;
 	}
 
 	@Override
-	public IEditPartFactory getEditPartFactory() {
-		return null;
-	}
-
-	@Override
-	public List<EditPart> getSelectedEditParts() {
-		return null;
-	}
-
-	@Override
-	public void select(EditPart part) {
-	}
-
-	@Override
-	public void setCursor(Cursor cursor) {
-	}
-
-	@Override
-	public MenuManager getContextMenu() {
-		return null;
-	}
-
-	@Override
-	public void setContextMenu(MenuManager manager) {
-	}
-
-	@Override
-	public void addSelectionChangedListener(ISelectionChangedListener listener) {
-	}
-
-	@Override
-	public ISelection getSelection() {
-		return null;
-	}
-
-	@Override
-	public void removeSelectionChangedListener(ISelectionChangedListener listener) {
-	}
-
-	@Override
-	public void setSelection(ISelection selection) {
-	}
-
-	@Override
-	public RootEditPart getRootEditPart() {
+	public Control createControl(Composite parent) {
 		return null;
 	}
 }
