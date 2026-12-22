@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011, 2025 Google, Inc. and others.
+ * Copyright (c) 2011, 2026 Google, Inc. and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
@@ -12,11 +12,15 @@
  *******************************************************************************/
 package org.eclipse.wb.tests.designer.swing.model.component;
 
+import org.eclipse.wb.core.editor.palette.model.entry.TabOrderToolEntryInfo;
+import org.eclipse.wb.core.model.JavaInfo;
 import org.eclipse.wb.internal.swing.model.component.ComponentInfo;
 import org.eclipse.wb.internal.swing.model.component.ContainerInfo;
 import org.eclipse.wb.internal.swing.model.component.JTabbedPaneInfo;
 import org.eclipse.wb.internal.swing.model.component.JTabbedPaneTabInfo;
 import org.eclipse.wb.tests.designer.swing.SwingGefTest;
+
+import org.eclipse.gef.Tool;
 
 import org.junit.jupiter.api.Test;
 
@@ -137,5 +141,56 @@ public class JTabbedPaneGefTest extends SwingGefTest {
 						}
 					}
 				}""");
+	}
+
+	@Test
+	public void test_tab_changeOrder() throws Exception {
+		ContainerInfo panel = openContainer("""
+				public class Test extends JPanel {
+					public Test() {
+						JTabbedPane tabbedPane = new JTabbedPane();
+
+						JPanel panel1 = new JPanel();
+						JPanel panel2 = new JPanel();
+						tabbedPane.add("111", panel1);
+						tabbedPane.add("222", panel2);
+
+						add(tabbedPane);
+					}
+				}
+				""");
+		JavaInfo tabbedPane = getJavaInfoByName("tabbedPane");
+		canvas.select(tabbedPane);
+
+		{
+			final TabOrderToolEntryInfo entry = new TabOrderToolEntryInfo();
+			assertTrue(entry.initialize(m_viewerCanvas, panel));
+			final Tool tool = entry.createTool();
+			m_viewerCanvas.getEditDomain().setActiveTool(tool);
+		}
+
+		JavaInfo panel1 = getJavaInfoByName("panel1");
+		canvas.click(panel1);
+
+		JavaInfo panel2 = getJavaInfoByName("panel2");
+		tree.select(panel2);
+		canvas.click(panel2);
+
+		assertEditor("""
+				import org.eclipse.wb.swing.FocusTraversalOnArray;
+				public class Test extends JPanel {
+					public Test() {
+						JTabbedPane tabbedPane = new JTabbedPane();
+
+						JPanel panel1 = new JPanel();
+						JPanel panel2 = new JPanel();
+						tabbedPane.add("111", panel1);
+						tabbedPane.add("222", panel2);
+
+						add(tabbedPane);
+						setFocusTraversalPolicy(new FocusTraversalOnArray(new Component[]{panel1, tabbedPane, panel2}));
+					}
+				}
+				""");
 	}
 }

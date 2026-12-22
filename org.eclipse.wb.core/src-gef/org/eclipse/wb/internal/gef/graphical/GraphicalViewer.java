@@ -127,8 +127,7 @@ public class GraphicalViewer extends ScrollingGraphicalViewer implements IEditPa
 	 * Returns <code>null</code> or the <code>{@link EditPart}</code> at the specified location on
 	 * specified given layer, using the given exclusion set and conditional.
 	 */
-	@Override
-	public EditPart findObjectAtExcluding(Point location,
+	private EditPart findObjectAtExcluding(Point location,
 			final Collection<IFigure> exclude,
 			final Conditional conditional,
 			String layerName) {

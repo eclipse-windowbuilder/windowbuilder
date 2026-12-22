@@ -15,7 +15,6 @@ package org.eclipse.wb.tests.gef;
 import org.eclipse.wb.gef.core.IEditPartViewer;
 import org.eclipse.wb.internal.gef.core.EditDomain;
 
-import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.geometry.Point;
 import org.eclipse.gef.EditPart;
 import org.eclipse.gef.ui.parts.AbstractEditPartViewer;
@@ -36,14 +35,6 @@ public class EmptyEditPartViewer extends AbstractEditPartViewer implements IEdit
 			// TODO Draw2D - Typify once lower bound is 3.22
 			@SuppressWarnings("rawtypes") Collection exclude,
 			Conditional conditional) {
-		return null;
-	}
-
-	@Override
-	public EditPart findObjectAtExcluding(Point location,
-			Collection<IFigure> exclude,
-			Conditional conditional,
-			String layer) {
 		return null;
 	}
 
