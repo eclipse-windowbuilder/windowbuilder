@@ -63,7 +63,13 @@ public final class MacMenuEditPart extends MenuEditPart {
 	}
 	private boolean m_addedSelf = false;
 	private IFigure m_fakeFigure;
-	@Override
+
+	/**
+	 * Allows the child to manage graphical removing by itself. In the most cases,
+	 * edit part which added itself should remove itself as well.
+	 *
+	 * @return <code>true</code> if edit part removed it's figure itself.
+	 */
 	protected boolean addSelfVisual(int index) {
 		if (!isSubMenu()) {
 			LayerManager.Helper.find(getViewer()).getLayer(LayerConstants.PRIMARY_LAYER).add(getFigure());
@@ -75,7 +81,13 @@ public final class MacMenuEditPart extends MenuEditPart {
 		}
 		return false;
 	}
-	@Override
+
+	/**
+	 * Allows the child to manage graphical removing by itself. In the most cases,
+	 * edit part which added itself should remove itself as well.
+	 *
+	 * @return <code>true</code> if edit part removed it's figure itself.
+	 */
 	protected boolean removeSelfVisual() {
 		if (m_addedSelf) {
 			LayerManager.Helper.find(getViewer()).getLayer(LayerConstants.PRIMARY_LAYER).remove(getFigure());
@@ -85,6 +97,21 @@ public final class MacMenuEditPart extends MenuEditPart {
 		}
 		return false;
 	}
+
+	@Override
+	protected void addChildVisual(org.eclipse.gef.EditPart childPart, int index) {
+		if (!addSelfVisual(index)) {
+			super.addChildVisual(childPart, index);
+		}
+	}
+
+	@Override
+	protected void removeChildVisual(org.eclipse.gef.EditPart childPart) {
+		if (!removeSelfVisual()) {
+			super.removeChildVisual(childPart);
+		}
+	}
+
 	private IFigure getFakeFigure() {
 		if (m_fakeFigure == null) {
 			m_fakeFigure = new MenuFigure();

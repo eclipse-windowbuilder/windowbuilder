@@ -20,7 +20,6 @@ import org.eclipse.draw2d.IFigure;
 import org.eclipse.gef.ConnectionEditPart;
 import org.eclipse.gef.DragTracker;
 import org.eclipse.gef.EditPart;
-import org.eclipse.gef.EditPartViewer;
 import org.eclipse.gef.NodeListener;
 import org.eclipse.gef.Request;
 import org.eclipse.gef.Tool;
@@ -79,22 +78,13 @@ public abstract class GraphicalEditPart extends org.eclipse.wb.gef.core.EditPart
 	 */
 	@Override
 	protected void addChildVisual(org.eclipse.gef.EditPart childPart, int index) {
-		GraphicalEditPart graphicalChildPart = (GraphicalEditPart) childPart;
-		if (!graphicalChildPart.addSelfVisual(index)) {
-			getContentPane().add(graphicalChildPart.getFigure(), index);
-		}
-		EditPartViewer graphicalChildViewer = graphicalChildPart.getViewer();
-		IFigure graphicalChildFigure = graphicalChildPart.getFigure();
-		graphicalChildViewer.getVisualPartMap().put(graphicalChildFigure, childPart);
+		org.eclipse.gef.GraphicalEditPart graphicalChildPart = (org.eclipse.gef.GraphicalEditPart) childPart;
+		getContentPane().add(graphicalChildPart.getFigure(), index);
 	}
 
-	/**
-	 * Allows the child to manage graphical adding by itself.
-	 *
-	 * @return <code>true</code> if edit part added it's figure itself.
-	 */
-	protected boolean addSelfVisual(int index) {
-		return false;
+	@Override
+	protected void registerVisuals() {
+		getViewer().getVisualPartMap().put(getFigure(), this);
 	}
 
 	/**
@@ -102,23 +92,13 @@ public abstract class GraphicalEditPart extends org.eclipse.wb.gef.core.EditPart
 	 */
 	@Override
 	protected void removeChildVisual(org.eclipse.gef.EditPart childPart) {
-		GraphicalEditPart graphicalChildPart = (GraphicalEditPart) childPart;
-		if (!graphicalChildPart.removeSelfVisual()) {
-			getContentPane().remove(graphicalChildPart.getFigure());
-		}
-		EditPartViewer graphicalChildViewer = graphicalChildPart.getViewer();
-		IFigure graphicalChildFigure = graphicalChildPart.getFigure();
-		graphicalChildViewer.getVisualPartMap().remove(graphicalChildFigure);
+		org.eclipse.gef.GraphicalEditPart graphicalChildPart = (org.eclipse.gef.GraphicalEditPart) childPart;
+		getContentPane().remove(graphicalChildPart.getFigure());
 	}
 
-	/**
-	 * Allows the child to manage graphical removing by itself. In the most cases, edit part which
-	 * added itself should remove itself as well.
-	 *
-	 * @return <code>true</code> if edit part removed it's figure itself.
-	 */
-	protected boolean removeSelfVisual() {
-		return false;
+	@Override
+	protected void unregisterVisuals() {
+		getViewer().getVisualPartMap().remove(getFigure());
 	}
 
 	@Override
