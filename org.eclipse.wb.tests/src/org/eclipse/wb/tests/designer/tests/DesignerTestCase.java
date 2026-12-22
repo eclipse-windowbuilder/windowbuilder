@@ -24,6 +24,7 @@ import org.eclipse.wb.tests.designer.TestUtils;
 import static org.eclipse.swtbot.eclipse.finder.waits.Conditions.waitForJobs;
 import static org.eclipse.swtbot.swt.finder.waits.Conditions.widgetIsEnabled;
 
+import org.eclipse.jdt.ui.dialogs.ITypeSelectionComponent;
 import org.eclipse.jface.action.Action;
 import org.eclipse.jface.action.ActionContributionItem;
 import org.eclipse.jface.action.IAction;
@@ -437,6 +438,13 @@ public abstract class DesignerTestCase extends Assertions {
 			SWTBotText filterText = shell.text();
 			filterText.setText(typeName);
 		}
+		// explicitly trigger a type search
+		UIThreadRunnable.syncExec(() -> {
+			FilteredItemsSelectionDialog dialog = (FilteredItemsSelectionDialog) shellBot.widget.getData();
+			if (dialog instanceof ITypeSelectionComponent component) {
+				component.triggerSearch();
+			}
+		});
 		// wait for all refresh jobs to finish
 		Object family = ReflectionUtils.getFieldOptObject(FilteredItemsSelectionDialog.class, "JOB_FAMILY");
 		if (family != null) { // introduced with 3.138
