@@ -27,9 +27,6 @@ import org.eclipse.wb.tests.designer.swing.SwingGefTest;
 import org.eclipse.wb.tests.gef.UiContext;
 
 import org.eclipse.gef.Tool;
-import org.eclipse.swt.SWT;
-
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -182,7 +179,6 @@ public class ActionGefTest extends SwingGefTest {
 	 */
 	@Test
 	public void test_JToolBar_ActionUseEntryInfo_tree() throws Exception {
-		assumeTrue("gtk".equals(SWT.getPlatform()), "The \"Open Type\" takes too long to refresh on Windows");
 		createExternalAction();
 		ContainerInfo panel = openContainer("""
 				public class Test extends JPanel {
