@@ -14,7 +14,6 @@
  *******************************************************************************/
 package org.eclipse.wb.internal.core.editor;
 
-import org.eclipse.wb.core.branding.BrandingUtils;
 import org.eclipse.wb.core.controls.LineControl;
 import org.eclipse.wb.core.controls.flyout.FlyoutControlComposite;
 import org.eclipse.wb.core.controls.flyout.IFlyoutPreferences;
@@ -34,8 +33,6 @@ import org.eclipse.wb.internal.gef.graphical.GraphicalViewer;
 
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.draw2d.ColorConstants;
-import org.eclipse.draw2d.Graphics;
-import org.eclipse.draw2d.Layer;
 import org.eclipse.gef.GraphicalEditPart;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.layout.FillLayout;
@@ -162,13 +159,6 @@ public abstract class DesignComposite extends Composite {
 		}
 		// bind viewers
 		m_viewersComposite.bindViewers();
-		// add product layer
-		((GraphicalEditPart) m_viewer.getRootEditPart()).getFigure().add(new Layer() {
-			@Override
-			protected void paintClientArea(Graphics graphics) {
-				BrandingUtils.getBranding().paintBrandingOnCanvas(getClientArea(), graphics);
-			}
-		}, "product");
 	}
 
 	protected abstract void createDesignActions();

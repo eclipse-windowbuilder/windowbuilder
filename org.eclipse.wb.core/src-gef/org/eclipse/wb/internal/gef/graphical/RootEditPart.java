@@ -12,10 +12,12 @@
  *******************************************************************************/
 package org.eclipse.wb.internal.gef.graphical;
 
+import org.eclipse.wb.core.branding.BrandingUtils;
 import org.eclipse.wb.gef.core.IEditPartViewer;
 import org.eclipse.wb.gef.graphical.DesignEditPart;
 import org.eclipse.wb.internal.draw2d.RootFigure;
 
+import org.eclipse.draw2d.Graphics;
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.Layer;
 import org.eclipse.draw2d.LayeredPane;
@@ -39,6 +41,11 @@ import org.eclipse.gef.tools.MarqueeDragTracker;
 public class RootEditPart extends DesignEditPart implements org.eclipse.gef.RootEditPart, LayerManager {
 	private IEditPartViewer m_viewer;
 	private EditPart m_contentEditPart;
+	private final boolean m_branding;
+
+	public RootEditPart(boolean branding) {
+		m_branding = branding;
+	}
 
 	////////////////////////////////////////////////////////////////////////////
 	//
@@ -68,6 +75,17 @@ public class RootEditPart extends DesignEditPart implements org.eclipse.gef.Root
 		layeredPane.add(new Layer(), IEditPartViewer.MENU_HANDLE_LAYER_STATIC);
 		layeredPane.add(new Layer(), IEditPartViewer.MENU_FEEDBACK_LAYER);
 		layeredPane.add(new Layer(), IEditPartViewer.TOP_LAYER);
+		// TODO Can be removed once the headers use the RulerViewer and this edit-part
+		// is used exclusively for the designer viewer.
+		if (m_branding) {
+			// add product layer
+			layeredPane.add(new Layer() {
+				@Override
+				protected void paintClientArea(Graphics graphics) {
+					BrandingUtils.getBranding().paintBrandingOnCanvas(getClientArea(), graphics);
+				}
+			}, "product");
+		}
 	}
 
 	////////////////////////////////////////////////////////////////////////////
