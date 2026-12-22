@@ -68,4 +68,12 @@ public class HeaderGraphicalViewer extends GraphicalViewer {
 			}
 		});
 	}
+
+	/**
+	 * Indicates whether this viewer is branded.
+	 */
+	@Override
+	protected boolean hasBranding() {
+		return false;
+	}
 }

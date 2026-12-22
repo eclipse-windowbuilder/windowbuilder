@@ -90,7 +90,14 @@ public class GraphicalViewer extends ScrollingGraphicalViewer implements IEditPa
 	 */
 	@Override
 	protected void createDefaultRoot() {
-		setRootEditPart(new org.eclipse.wb.internal.gef.graphical.RootEditPart());
+		setRootEditPart(new org.eclipse.wb.internal.gef.graphical.RootEditPart(hasBranding()));
+	}
+
+	/**
+	 * Indicates whether this viewer is branded.
+	 */
+	protected boolean hasBranding() {
+		return true;
 	}
 
 	/**
