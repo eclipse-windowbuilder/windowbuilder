@@ -21,6 +21,7 @@ import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.Layer;
 import org.eclipse.draw2d.LayeredPane;
 import org.eclipse.draw2d.Viewport;
+import org.eclipse.draw2d.geometry.Dimension;
 import org.eclipse.gef.DragTracker;
 import org.eclipse.gef.EditPart;
 import org.eclipse.gef.LayerConstants;
@@ -39,6 +40,17 @@ import org.eclipse.gef.tools.MarqueeDragTracker;
  * @coverage gef.graphical
  */
 public class RootEditPart extends SimpleRootEditPart implements LayerManager {
+
+	/**
+	 * Custom layer that doesn't contribute to the size of its parent layout.
+	 */
+	private static class DesignLayer extends Layer {
+		@Override
+		public Dimension getPreferredSize(int wHint, int hHint) {
+			return new Dimension();
+		}
+	}
+
 	private final boolean m_branding;
 	private LayeredPane m_innerLayers;
 
@@ -58,27 +70,27 @@ public class RootEditPart extends SimpleRootEditPart implements LayerManager {
 	 * @param layeredPane the parent for the created layers
 	 */
 	protected void createLayers(LayeredPane layeredPane) {
-		layeredPane.add(new Layer(), IEditPartViewer.PRIMARY_LAYER_SUB_1);
+		layeredPane.add(new DesignLayer(), IEditPartViewer.PRIMARY_LAYER_SUB_1);
 		layeredPane.add(new Layer(), LayerConstants.PRIMARY_LAYER);
-		layeredPane.add(new Layer(), IEditPartViewer.HANDLE_LAYER_SUB_1);
-		layeredPane.add(new Layer(), IEditPartViewer.HANDLE_LAYER_SUB_2);
-		layeredPane.add(new Layer(), LayerConstants.HANDLE_LAYER);
-		layeredPane.add(new Layer(), IEditPartViewer.HANDLE_LAYER_STATIC);
-		layeredPane.add(new Layer(), IEditPartViewer.FEEDBACK_LAYER_SUB_1);
-		layeredPane.add(new Layer(), IEditPartViewer.FEEDBACK_LAYER_SUB_2);
-		layeredPane.add(new Layer(), LayerConstants.FEEDBACK_LAYER);
-		layeredPane.add(new Layer(), IEditPartViewer.FEEDBACK_LAYER_ABV_1);
-		layeredPane.add(new Layer(), IEditPartViewer.CLICKABLE_LAYER);
+		layeredPane.add(new DesignLayer(), IEditPartViewer.HANDLE_LAYER_SUB_1);
+		layeredPane.add(new DesignLayer(), IEditPartViewer.HANDLE_LAYER_SUB_2);
+		layeredPane.add(new DesignLayer(), LayerConstants.HANDLE_LAYER);
+		layeredPane.add(new DesignLayer(), IEditPartViewer.HANDLE_LAYER_STATIC);
+		layeredPane.add(new DesignLayer(), IEditPartViewer.FEEDBACK_LAYER_SUB_1);
+		layeredPane.add(new DesignLayer(), IEditPartViewer.FEEDBACK_LAYER_SUB_2);
+		layeredPane.add(new DesignLayer(), LayerConstants.FEEDBACK_LAYER);
+		layeredPane.add(new DesignLayer(), IEditPartViewer.FEEDBACK_LAYER_ABV_1);
+		layeredPane.add(new DesignLayer(), IEditPartViewer.CLICKABLE_LAYER);
 		layeredPane.add(new Layer(), IEditPartViewer.MENU_PRIMARY_LAYER);
-		layeredPane.add(new Layer(), IEditPartViewer.MENU_HANDLE_LAYER);
-		layeredPane.add(new Layer(), IEditPartViewer.MENU_HANDLE_LAYER_STATIC);
-		layeredPane.add(new Layer(), IEditPartViewer.MENU_FEEDBACK_LAYER);
-		layeredPane.add(new Layer(), IEditPartViewer.TOP_LAYER);
+		layeredPane.add(new DesignLayer(), IEditPartViewer.MENU_HANDLE_LAYER);
+		layeredPane.add(new DesignLayer(), IEditPartViewer.MENU_HANDLE_LAYER_STATIC);
+		layeredPane.add(new DesignLayer(), IEditPartViewer.MENU_FEEDBACK_LAYER);
+		layeredPane.add(new DesignLayer(), IEditPartViewer.TOP_LAYER);
 		// TODO Can be removed once the headers use the RulerViewer and this edit-part
 		// is used exclusively for the designer viewer.
 		if (m_branding) {
 			// add product layer
-			layeredPane.add(new Layer() {
+			layeredPane.add(new DesignLayer() {
 				@Override
 				protected void paintClientArea(Graphics graphics) {
 					BrandingUtils.getBranding().paintBrandingOnCanvas(getClientArea(), graphics);
