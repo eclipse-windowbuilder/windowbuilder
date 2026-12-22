@@ -14,7 +14,6 @@ package org.eclipse.wb.internal.gef.graphical;
 
 import org.eclipse.wb.core.branding.BrandingUtils;
 import org.eclipse.wb.gef.core.IEditPartViewer;
-import org.eclipse.wb.gef.graphical.DesignEditPart;
 import org.eclipse.wb.internal.draw2d.RootFigure;
 
 import org.eclipse.draw2d.Graphics;
@@ -23,10 +22,10 @@ import org.eclipse.draw2d.Layer;
 import org.eclipse.draw2d.LayeredPane;
 import org.eclipse.gef.DragTracker;
 import org.eclipse.gef.EditPart;
-import org.eclipse.gef.EditPartViewer;
 import org.eclipse.gef.LayerConstants;
 import org.eclipse.gef.Request;
 import org.eclipse.gef.editparts.LayerManager;
+import org.eclipse.gef.editparts.SimpleRootEditPart;
 import org.eclipse.gef.tools.MarqueeDragTracker;
 
 /**
@@ -38,9 +37,7 @@ import org.eclipse.gef.tools.MarqueeDragTracker;
  * @author lobas_av
  * @coverage gef.graphical
  */
-public class RootEditPart extends DesignEditPart implements org.eclipse.gef.RootEditPart, LayerManager {
-	private IEditPartViewer m_viewer;
-	private EditPart m_contentEditPart;
+public class RootEditPart extends SimpleRootEditPart implements LayerManager {
 	private final boolean m_branding;
 
 	public RootEditPart(boolean branding) {
@@ -93,34 +90,13 @@ public class RootEditPart extends DesignEditPart implements org.eclipse.gef.Root
 	// EditPart
 	//
 	////////////////////////////////////////////////////////////////////////////
-	/**
-	 * Returns the root's {@link EditPartViewer}.
-	 */
-	@Override
-	public IEditPartViewer getViewer() {
-		return m_viewer;
-	}
-
-	@Override
-	public void setViewer(EditPartViewer viewer) {
-		if (m_viewer == viewer) {
-			return;
-		}
-		if (m_viewer != null) {
-			unregister();
-		}
-		m_viewer = (IEditPartViewer) viewer;
-		if (m_viewer != null) {
-			register();
-		}
-	}
 
 	/**
 	 * Return root {@link IFigure} for all {@link EditPart} {@link IFigure}'s.
 	 */
 	@Override
 	public IFigure getContentPane() {
-		return getFigure().getLayer(LayerConstants.PRIMARY_LAYER);
+		return getLayer(LayerConstants.PRIMARY_LAYER);
 	}
 
 	@Override
@@ -138,47 +114,6 @@ public class RootEditPart extends DesignEditPart implements org.eclipse.gef.Root
 	@Override
 	public Object getModel() {
 		return LayerManager.ID;
-	}
-
-	@Override
-	public RootEditPart getRoot() {
-		return this;
-	}
-
-	////////////////////////////////////////////////////////////////////////////
-	//
-	// IRootEditPart
-	//
-	////////////////////////////////////////////////////////////////////////////
-
-	/**
-	 * Returns the <i>content</i> {@link EditPart}.
-	 */
-	@Override
-	public EditPart getContents() {
-		return m_contentEditPart;
-	}
-
-	/**
-	 * Sets the <i>content</i> {@link EditPart}. A IRootEditPart only has a single child, called its
-	 * <i>contents</i>.
-	 */
-	@Override
-	public void setContents(org.eclipse.gef.EditPart contentEditPart) {
-		if (m_contentEditPart != null) {
-			// remove content
-			removeChild(m_contentEditPart);
-			// clear all layers
-			for (IFigure layer : getFigure().getChildren()) {
-				((Layer) layer).removeAll();
-			}
-		}
-		//
-		m_contentEditPart = contentEditPart;
-		//
-		if (m_contentEditPart != null) {
-			addChild(m_contentEditPart, -1);
-		}
 	}
 
 	////////////////////////////////////////////////////////////////////////////
