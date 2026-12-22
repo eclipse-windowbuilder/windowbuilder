@@ -20,6 +20,7 @@ import org.eclipse.draw2d.Graphics;
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.Layer;
 import org.eclipse.draw2d.LayeredPane;
+import org.eclipse.draw2d.Viewport;
 import org.eclipse.gef.DragTracker;
 import org.eclipse.gef.EditPart;
 import org.eclipse.gef.LayerConstants;
@@ -39,6 +40,7 @@ import org.eclipse.gef.tools.MarqueeDragTracker;
  */
 public class RootEditPart extends SimpleRootEditPart implements LayerManager {
 	private final boolean m_branding;
+	private LayeredPane m_innerLayers;
 
 	public RootEditPart(boolean branding) {
 		m_branding = branding;
@@ -55,7 +57,7 @@ public class RootEditPart extends SimpleRootEditPart implements LayerManager {
 	 *
 	 * @param layeredPane the parent for the created layers
 	 */
-	protected void createLayers(IFigure layeredPane) {
+	protected void createLayers(LayeredPane layeredPane) {
 		layeredPane.add(new Layer(), IEditPartViewer.PRIMARY_LAYER_SUB_1);
 		layeredPane.add(new Layer(), LayerConstants.PRIMARY_LAYER);
 		layeredPane.add(new Layer(), IEditPartViewer.HANDLE_LAYER_SUB_1);
@@ -101,14 +103,13 @@ public class RootEditPart extends SimpleRootEditPart implements LayerManager {
 
 	@Override
 	protected IFigure createFigure() {
-		IFigure rootFigure = new RootFigure();
-		createLayers(rootFigure);
-		return rootFigure;
-	}
+		Viewport viewport = new Viewport(true);
 
-	@Override
-	public LayeredPane getFigure() {
-		return (LayeredPane) super.getFigure();
+		m_innerLayers = new RootFigure();
+		createLayers(m_innerLayers);
+
+		viewport.setContents(m_innerLayers);
+		return viewport;
 	}
 
 	@Override
@@ -128,9 +129,6 @@ public class RootEditPart extends SimpleRootEditPart implements LayerManager {
 
 	@Override
 	public IFigure getLayer(Object key) {
-		if (key instanceof String name) {
-			return getFigure().getLayer(name);
-		}
-		return null;
+		return m_innerLayers.getLayer(key);
 	}
 }
