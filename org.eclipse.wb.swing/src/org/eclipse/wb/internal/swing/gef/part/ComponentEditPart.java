@@ -42,7 +42,7 @@ public class ComponentEditPart extends AbstractComponentEditPart {
 	////////////////////////////////////////////////////////////////////////////
 	@Override
 	public EditPart getTargetEditPart(Request request) {
-		if (TabOrderContainerEditPolicy.TAB_ORDER_REQUEST.getType().equals(request)) {
+		if (TabOrderContainerEditPolicy.TAB_ORDER_REQUEST.getType().equals(request.getType())) {
 			return this;
 		}
 		return super.getTargetEditPart(request);

@@ -14,7 +14,6 @@ package org.eclipse.wb.internal.core.gef.tools;
 
 import org.eclipse.wb.core.gef.policy.TabOrderContainerEditPolicy;
 import org.eclipse.wb.core.model.AbstractComponentInfo;
-import org.eclipse.wb.gef.core.IEditPartViewer;
 import org.eclipse.wb.internal.core.DesignerPlugin;
 
 import org.eclipse.draw2d.Cursors;
@@ -199,21 +198,11 @@ public final class TabOrderTool extends TargetingTool {
 	////////////////////////////////////////////////////////////////////////////
 	@Override
 	protected boolean updateTargetUnderMouse() {
-		// find on clickable layer
 		EditPart editPart =
-				((IEditPartViewer) getCurrentViewer()).findObjectAtExcluding(
+				getCurrentViewer().findObjectAtExcluding(
 						getLocation(),
 						getExclusionSet(),
-						getTargetingConditional(),
-						IEditPartViewer.CLICKABLE_LAYER);
-		// common find target part
-		if (editPart == null) {
-			editPart =
-					getCurrentViewer().findObjectAtExcluding(
-							getLocation(),
-							getExclusionSet(),
-							getTargetingConditional());
-		}
+						getTargetingConditional());
 		if (editPart != null) {
 			editPart = editPart.getTargetEditPart(getTargetRequest());
 		}

@@ -14,13 +14,8 @@ package org.eclipse.wb.gef.core;
 
 import org.eclipse.wb.internal.gef.core.EditDomain;
 
-import org.eclipse.draw2d.IFigure;
-import org.eclipse.draw2d.geometry.Point;
-import org.eclipse.gef.EditPart;
 import org.eclipse.gef.Handle;
 import org.eclipse.jface.viewers.ISelectionProvider;
-
-import java.util.Collection;
 
 /**
  * @author lobas_av
@@ -90,19 +85,4 @@ public interface IEditPartViewer extends ISelectionProvider, org.eclipse.gef.Edi
 	 * Returns the {@link EditDomain EditDomain} to which this viewer belongs.
 	 */
 	EditDomain getEditDomain();
-
-	////////////////////////////////////////////////////////////////////////////
-	//
-	// Finding
-	//
-	////////////////////////////////////////////////////////////////////////////
-
-	/**
-	 * Returns <code>null</code> or the <code>{@link EditPart}</code> at the specified location on
-	 * specified given layer, using the given exclusion set and conditional.
-	 */
-	EditPart findObjectAtExcluding(Point location,
-			final Collection<IFigure> exclude,
-			final Conditional conditional,
-			String layer);
 }

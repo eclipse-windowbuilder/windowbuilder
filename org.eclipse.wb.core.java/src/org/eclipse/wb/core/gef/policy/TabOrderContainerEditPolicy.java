@@ -93,6 +93,10 @@ public final class TabOrderContainerEditPolicy extends DesignEditPolicy {
 		for (int index = 0; index < children.size(); index++) {
 			Object child = children.get(index);
 			GraphicalEditPart part = (GraphicalEditPart) viewer.getEditPartRegistry().get(child);
+			// might be null in e.g. a JTabbedPane for the inactive tabs
+			if (part == null) {
+				continue;
+			}
 			// prepare bounds for child in feedback layer
 			IFigure figure = part.getFigure();
 			Point location = figure.getBounds().getLocation();
