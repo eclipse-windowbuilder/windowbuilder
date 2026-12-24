@@ -12,9 +12,12 @@
  *******************************************************************************/
 package org.eclipse.wb.tests.gef;
 
+import org.eclipse.wb.gef.graphical.DesignEditPart;
 import org.eclipse.wb.internal.gef.core.EditDomain;
 import org.eclipse.wb.internal.gef.graphical.GraphicalViewer;
 
+import org.eclipse.draw2d.IFigure;
+import org.eclipse.draw2d.Layer;
 import org.eclipse.draw2d.geometry.Rectangle;
 import org.eclipse.gef.EditPart;
 import org.eclipse.gef.Tool;
@@ -32,6 +35,7 @@ public abstract class RequestTestCase extends GefTestCase {
 	protected EditDomain m_domain;
 	protected GraphicalViewer m_viewer;
 	protected EventSender m_sender;
+	protected EditPart m_rootEditPart;
 
 	////////////////////////////////////////////////////////////////////////////
 	//
@@ -58,6 +62,16 @@ public abstract class RequestTestCase extends GefTestCase {
 		m_viewer.setEditDomain(m_domain);
 		// create sender
 		m_sender = new EventSender(m_viewer.getControl());
+		// create root edit-part of model
+		m_rootEditPart = new DesignEditPart() {
+			@Override
+			protected IFigure createFigure() {
+				IFigure figure = new Layer();
+				figure.setBounds(new Rectangle(0, 0, 500, 400));
+				return figure;
+			}
+		};
+		addChildEditPart(m_viewer.getRootEditPart(), m_rootEditPart);
 	}
 
 	@AfterEach
@@ -80,6 +94,9 @@ public abstract class RequestTestCase extends GefTestCase {
 			int y,
 			int w,
 			int h) throws Exception {
+		if (parentEditPart.getParent() == null) {
+			throw new IllegalArgumentException("EditPart can't be added to the root");
+		}
 		RequestTestCaseEditPart editPart = new RequestTestCaseEditPart(name, actualLogger);
 		editPart.getFigure().setBounds(new Rectangle(x, y, w, h));
 		addChildEditPart(parentEditPart, editPart);

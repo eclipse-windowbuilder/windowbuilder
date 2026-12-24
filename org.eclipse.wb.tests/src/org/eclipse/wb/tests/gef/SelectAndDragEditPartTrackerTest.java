@@ -166,7 +166,7 @@ public class SelectAndDragEditPartTrackerTest extends RequestTestCase {
 		RequestsLogger actualLogger = new RequestsLogger();
 		//
 		RequestTestCaseEditPart editPart =
-				addEditPart(m_viewer.getRootEditPart(), "ParentEditPart", actualLogger, 50, 50, 400, 300);
+				addEditPart(m_rootEditPart, "ParentEditPart", actualLogger, 50, 50, 400, 300);
 		//
 		RequestTestCaseEditPart childEditPart1 =
 				addEditPart(editPart, "ChildEditPart1", actualLogger, 50, 50, 70, 50);
@@ -290,7 +290,7 @@ public class SelectAndDragEditPartTrackerTest extends RequestTestCase {
 		RequestsLogger actualLogger = new RequestsLogger();
 		//
 		RequestTestCaseEditPart editPart =
-				addEditPart(m_viewer.getRootEditPart(), "ParentEditPart", actualLogger, 50, 50, 400, 300);
+				addEditPart(m_rootEditPart, "ParentEditPart", actualLogger, 50, 50, 400, 300);
 		//
 		RequestTestCaseEditPart childEditPart1 =
 				new RequestTestCaseEditPart("ChildEditPart1", actualLogger) {
@@ -369,7 +369,7 @@ public class SelectAndDragEditPartTrackerTest extends RequestTestCase {
 		RequestsLogger actualLogger = new RequestsLogger();
 		//
 		RequestTestCaseEditPart editPart =
-				addEditPart(m_viewer.getRootEditPart(), "ParentEditPart", actualLogger, 50, 50, 400, 300);
+				addEditPart(m_rootEditPart, "ParentEditPart", actualLogger, 50, 50, 400, 300);
 		//
 		RequestTestCaseEditPart childEditPart =
 				addEditPart(editPart, "ChildEditPart", actualLogger, 50, 50, 70, 50);
@@ -439,7 +439,7 @@ public class SelectAndDragEditPartTrackerTest extends RequestTestCase {
 		RequestsLogger actualLogger = new RequestsLogger();
 		//
 		RequestTestCaseEditPart editPart =
-				addEditPart(m_viewer.getRootEditPart(), "ParentEditPart", actualLogger, 50, 50, 400, 300);
+				addEditPart(m_rootEditPart, "ParentEditPart", actualLogger, 50, 50, 400, 300);
 		//
 		RequestTestCaseEditPart childEditPart1 =
 				addEditPart(editPart, "ChildEditPart1", actualLogger, 50, 50, 70, 50);
@@ -504,7 +504,7 @@ public class SelectAndDragEditPartTrackerTest extends RequestTestCase {
 		RequestsLogger actualLogger = new RequestsLogger();
 		//
 		RequestTestCaseEditPart editPart =
-				addEditPart(m_viewer.getRootEditPart(), "ParentEditPart", actualLogger, 50, 50, 400, 300);
+				addEditPart(m_rootEditPart, "ParentEditPart", actualLogger, 50, 50, 400, 300);
 		//
 		RequestTestCaseEditPart childEditPart1 =
 				addEditPart(editPart, "ChildEditPart1", actualLogger, 50, 50, 70, 50);
@@ -542,7 +542,7 @@ public class SelectAndDragEditPartTrackerTest extends RequestTestCase {
 		RequestsLogger actualLogger = new RequestsLogger();
 		//
 		RequestTestCaseEditPart editPart =
-				addEditPart(m_viewer.getRootEditPart(), "ParentEditPart", actualLogger, 50, 50, 400, 300);
+				addEditPart(m_rootEditPart, "ParentEditPart", actualLogger, 50, 50, 400, 300);
 		//
 		RequestTestCaseEditPart childEditPart1 =
 				addEditPart(editPart, "ChildEditPart1", actualLogger, 50, 50, 70, 50);

@@ -22,6 +22,8 @@ import org.eclipse.wb.internal.gef.graphical.GraphicalViewer;
 
 import org.eclipse.draw2d.Figure;
 import org.eclipse.draw2d.FigureCanvas;
+import org.eclipse.draw2d.IFigure;
+import org.eclipse.draw2d.Layer;
 import org.eclipse.draw2d.PositionConstants;
 import org.eclipse.draw2d.geometry.Rectangle;
 import org.eclipse.gef.EditPart;
@@ -54,6 +56,7 @@ public abstract class GefCursorTestCase extends GefTestCase {
 	protected CursorLogger m_actualLogger;
 	protected EventSender m_sender;
 	protected IDefaultToolProvider m_defaultToolProvider;
+	protected EditPart m_rootEditPart;
 
 	////////////////////////////////////////////////////////////////////////////
 	//
@@ -74,6 +77,16 @@ public abstract class GefCursorTestCase extends GefTestCase {
 			// wait for handlers to update after selection
 			m_viewer.getControl().getLightweightSystem().getUpdateManager().performUpdate();
 		});
+		// create root edit-part of model
+		m_rootEditPart = new DesignEditPart() {
+			@Override
+			protected IFigure createFigure() {
+				IFigure figure = new Layer();
+				figure.setBounds(new Rectangle(0, 0, 500, 400));
+				return figure;
+			}
+		};
+		addChildEditPart(m_viewer.getRootEditPart(), m_rootEditPart);
 		// set edit domain
 		m_domain = new EditDomain() {
 			@Override
@@ -138,6 +151,9 @@ public abstract class GefCursorTestCase extends GefTestCase {
 			int height,
 			final Command acceptCreateCommand,
 			final Command acceptResizeCommand) throws Exception {
+		if (parentEditPart.getParent() == null) {
+			throw new IllegalArgumentException("EditPart can't be added to the root");
+		}
 		GraphicalEditPart editPart = new DesignEditPart() {
 			@Override
 			protected void createEditPolicies() {
