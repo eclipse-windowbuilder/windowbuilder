@@ -80,7 +80,7 @@ public class CreationToolCursorTest extends GefCursorTestCase {
 	@Test
 	public void test_work_updateCursors_Move() throws Exception {
 		EditPart shellEditPart =
-				createEditPart(m_viewer.getRootEditPart(), 20, 20, 460, 360, new Command(){});
+				createEditPart(m_rootEditPart, 20, 20, 460, 360, new Command(){});
 		EditPart buttonEditPart = createEditPart(shellEditPart, 100, 100, 200, 100, null);
 		m_viewer.select(buttonEditPart);
 		CursorLogger expectedLogger = new CursorLogger();
@@ -152,7 +152,7 @@ public class CreationToolCursorTest extends GefCursorTestCase {
 	@Test
 	public void test_work_updateCursors_Accept_Click() throws Exception {
 		EditPart shellEditPart =
-				createEditPart(m_viewer.getRootEditPart(), 20, 20, 460, 360, new Command(){});
+				createEditPart(m_rootEditPart, 20, 20, 460, 360, new Command(){});
 		EditPart buttonEditPart = createEditPart(shellEditPart, 100, 100, 200, 100, null);
 		m_viewer.select(buttonEditPart);
 		CursorLogger expectedLogger = new CursorLogger();
@@ -208,7 +208,7 @@ public class CreationToolCursorTest extends GefCursorTestCase {
 	@Test
 	public void test_work_updateCursors_Not_Accept_Click() throws Exception {
 		EditPart shellEditPart =
-				createEditPart(m_viewer.getRootEditPart(), 20, 20, 460, 360, new Command(){});
+				createEditPart(m_rootEditPart, 20, 20, 460, 360, new Command(){});
 		EditPart buttonEditPart = createEditPart(shellEditPart, 100, 100, 200, 100, null);
 		m_viewer.select(buttonEditPart);
 		CursorLogger expectedLogger = new CursorLogger();
@@ -260,7 +260,7 @@ public class CreationToolCursorTest extends GefCursorTestCase {
 
 	@Test
 	public void test_work_updateCursors_Accept_Move_InvalidInputClick() throws Exception {
-		createEditPart(m_viewer.getRootEditPart(), 20, 20, 460, 360, new Command(){});
+		createEditPart(m_rootEditPart, 20, 20, 460, 360, new Command(){});
 		CursorLogger expectedLogger = new CursorLogger();
 		// first update cursor after mouse enter into viewer
 		{
@@ -290,7 +290,7 @@ public class CreationToolCursorTest extends GefCursorTestCase {
 
 	@Test
 	public void test_work_updateCursors_Accept_Drag_InvalidInputClick() throws Exception {
-		createEditPart(m_viewer.getRootEditPart(), 20, 20, 460, 360, new Command(){});
+		createEditPart(m_rootEditPart, 20, 20, 460, 360, new Command(){});
 		CursorLogger expectedLogger = new CursorLogger();
 		// first update cursor after mouse enter into viewer
 		{
@@ -338,7 +338,7 @@ public class CreationToolCursorTest extends GefCursorTestCase {
 
 	@Test
 	public void test_work_updateCursors_Accept_Drag_InvalidInputDrag() throws Exception {
-		createEditPart(m_viewer.getRootEditPart(), 20, 20, 460, 360, new Command(){});
+		createEditPart(m_rootEditPart, 20, 20, 460, 360, new Command(){});
 		CursorLogger expectedLogger = new CursorLogger();
 		// first update cursor after mouse enter into viewer
 		{
@@ -392,7 +392,7 @@ public class CreationToolCursorTest extends GefCursorTestCase {
 
 	@Test
 	public void test_work_updateCursors_Accept_Click_Again_Activate_SelectionTool() throws Exception {
-		createEditPart(m_viewer.getRootEditPart(), 20, 20, 460, 360, new Command(){});
+		createEditPart(m_rootEditPart, 20, 20, 460, 360, new Command(){});
 		CursorLogger expectedLogger = new CursorLogger();
 		// first update cursor after mouse enter into viewer
 		{
@@ -424,7 +424,7 @@ public class CreationToolCursorTest extends GefCursorTestCase {
 
 	@Test
 	public void test_work_updateCursors_Accept_Click_Again_Activate_CreationTool() throws Exception {
-		createEditPart(m_viewer.getRootEditPart(), 20, 20, 460, 360, new Command(){});
+		createEditPart(m_rootEditPart, 20, 20, 460, 360, new Command(){});
 		CursorLogger expectedLogger = new CursorLogger();
 		// first update cursor after mouse enter into viewer
 		{

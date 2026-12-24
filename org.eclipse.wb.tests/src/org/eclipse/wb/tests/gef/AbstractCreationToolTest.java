@@ -57,7 +57,7 @@ public abstract class AbstractCreationToolTest extends RequestTestCase {
 		RequestsLogger actualLogger = new RequestsLogger();
 		//
 		RequestTestCaseEditPart editPart =
-				addEditPart(m_viewer.getRootEditPart(), "parentEditPart", actualLogger, 50, 50, 400, 300);
+				addEditPart(m_rootEditPart, "parentEditPart", actualLogger, 50, 50, 400, 300);
 		RequestTestCaseEditPart childEditPart1 =
 				addEditPart(editPart, "childEditPart1", actualLogger, 50, 50, 70, 50);
 		RequestTestCaseEditPart childEditPart2 =
@@ -173,7 +173,7 @@ public abstract class AbstractCreationToolTest extends RequestTestCase {
 		RequestsLogger actualLogger = new RequestsLogger();
 		//
 		RequestTestCaseEditPart editPart =
-				addEditPart(m_viewer.getRootEditPart(), "editPart", actualLogger, 50, 50, 400, 300);
+				addEditPart(m_rootEditPart, "editPart", actualLogger, 50, 50, 400, 300);
 		//
 		RequestsLogger expectedLogger = new RequestsLogger();
 		//

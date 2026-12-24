@@ -46,7 +46,7 @@ public class MarqueeSelectionToolCursorTest extends GefCursorTestCase {
 	@Test
 	public void test_Move_Click_InvalidInput() throws Exception {
 		EditPart shellEditPart =
-				createEditPart(m_viewer.getRootEditPart(), 20, 20, 460, 360, null, null);
+				createEditPart(m_rootEditPart, 20, 20, 460, 360, null, null);
 		m_viewer.select(shellEditPart);
 		CursorLogger expectedLogger = new CursorLogger();
 		//

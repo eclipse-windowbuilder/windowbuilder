@@ -53,7 +53,7 @@ public class SelectionToolCursorTest extends GefCursorTestCase {
 		m_tool = new SelectionTool();
 		m_domain.setActiveTool(m_tool);
 		//
-		m_shellEditPart = createEditPart(m_viewer.getRootEditPart(), 20, 20, 460, 360, null, null);
+		m_shellEditPart = createEditPart(m_rootEditPart, 20, 20, 460, 360, null, null);
 		m_buttonEditPart = createEditPart(m_shellEditPart, 100, 100, 200, 100, null, null);
 		m_viewer.select(m_buttonEditPart);
 		m_expectedLogger = new CursorLogger();
