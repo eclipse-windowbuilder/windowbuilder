@@ -23,10 +23,6 @@ import org.eclipse.jface.viewers.ISelectionProvider;
  */
 public interface IEditPartViewer extends ISelectionProvider, org.eclipse.gef.EditPartViewer {
 	/**
-	 * The layer directly below {@link #PRIMARY_LAYER}.
-	 */
-	String PRIMARY_LAYER_SUB_1 = "Primary Layer Sub 1";
-	/**
 	 * The layer directly below {@link #HANDLE_LAYER}.
 	 */
 	String HANDLE_LAYER_SUB_1 = "Handle Layer Sub 1";
@@ -42,14 +38,6 @@ public interface IEditPartViewer extends ISelectionProvider, org.eclipse.gef.Edi
 	 * The layer directly above {@link #FEEDBACK_LAYER}.
 	 */
 	String FEEDBACK_LAYER_ABV_1 = "Feedback Layer Abv 1";
-	/**
-	 * The layer directly below {@link #FEEDBACK_LAYER}.
-	 */
-	String FEEDBACK_LAYER_SUB_1 = "Feedback Layer Sub 1";
-	/**
-	 * The layer directly below {@link #FEEDBACK_LAYER}.
-	 */
-	String FEEDBACK_LAYER_SUB_2 = "Feedback Layer Sub 2";
 	/**
 	 * The layer containing feedback figures that can accept clicks.
 	 */
@@ -70,10 +58,6 @@ public interface IEditPartViewer extends ISelectionProvider, org.eclipse.gef.Edi
 	 * The special layer containing feedback for menu.
 	 */
 	String MENU_FEEDBACK_LAYER = "Menu Feedback Layer";
-	/**
-	 * The most top layer.
-	 */
-	String TOP_LAYER = "Top Layer";
 
 	////////////////////////////////////////////////////////////////////////////
 	//

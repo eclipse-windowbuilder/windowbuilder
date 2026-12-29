@@ -72,14 +72,11 @@ public class RootEditPart extends SimpleRootEditPart implements LayerManager {
 	protected void createLayers(LayeredPane layeredPane) {
 		Layer primaryLayer = new Layer();
 		primaryLayer.setLayoutManager(new StackLayout());
-		layeredPane.add(new DesignLayer(), IEditPartViewer.PRIMARY_LAYER_SUB_1);
 		layeredPane.add(primaryLayer, LayerConstants.PRIMARY_LAYER);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.HANDLE_LAYER_SUB_1);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.HANDLE_LAYER_SUB_2);
 		layeredPane.add(new DesignLayer(), LayerConstants.HANDLE_LAYER);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.HANDLE_LAYER_STATIC);
-		layeredPane.add(new DesignLayer(), IEditPartViewer.FEEDBACK_LAYER_SUB_1);
-		layeredPane.add(new DesignLayer(), IEditPartViewer.FEEDBACK_LAYER_SUB_2);
 		layeredPane.add(new DesignLayer(), LayerConstants.FEEDBACK_LAYER);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.FEEDBACK_LAYER_ABV_1);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.CLICKABLE_LAYER);
@@ -87,7 +84,6 @@ public class RootEditPart extends SimpleRootEditPart implements LayerManager {
 		layeredPane.add(new DesignLayer(), IEditPartViewer.MENU_HANDLE_LAYER);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.MENU_HANDLE_LAYER_STATIC);
 		layeredPane.add(new DesignLayer(), IEditPartViewer.MENU_FEEDBACK_LAYER);
-		layeredPane.add(new DesignLayer(), IEditPartViewer.TOP_LAYER);
 		// TODO Can be removed once the headers use the RulerViewer and this edit-part
 		// is used exclusively for the designer viewer.
 		if (m_branding) {
