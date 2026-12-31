@@ -38,6 +38,8 @@ import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Shell;
 import org.eclipse.swtbot.swt.finder.SWTBot;
 import org.eclipse.swtbot.swt.finder.finders.UIThreadRunnable;
+import org.eclipse.swtbot.swt.finder.waits.Conditions;
+import org.eclipse.swtbot.swt.finder.widgets.SWTBotButton;
 import org.eclipse.swtbot.swt.finder.widgets.SWTBotShell;
 import org.eclipse.swtbot.swt.finder.widgets.SWTBotText;
 import org.eclipse.ui.dialogs.FilteredItemsSelectionDialog;
@@ -449,7 +451,10 @@ public abstract class DesignerTestCase extends Assertions {
 			dialog.reloadCache(false, null);
 			dialog.refresh();
 		});
-		shell.button(buttonName).click();
+		SWTBotButton button = shell.button(buttonName);
+		// wait for OK button state to be updated after the table has been populated
+		bot.waitUntil(Conditions.widgetIsEnabled(button), 30000);
+		button.click();
 	}
 
 	////////////////////////////////////////////////////////////////////////////
