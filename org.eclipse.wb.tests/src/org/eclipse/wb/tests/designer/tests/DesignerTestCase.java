@@ -21,7 +21,9 @@ import org.eclipse.wb.internal.core.utils.StringUtilities;
 import org.eclipse.wb.internal.core.utils.reflect.ReflectionUtils;
 import org.eclipse.wb.tests.designer.TestUtils;
 
-import org.eclipse.core.runtime.jobs.Job;
+import static org.eclipse.swtbot.eclipse.finder.waits.Conditions.waitForJobs;
+import static org.eclipse.swtbot.swt.finder.waits.Conditions.widgetIsEnabled;
+
 import org.eclipse.jface.action.Action;
 import org.eclipse.jface.action.ActionContributionItem;
 import org.eclipse.jface.action.IAction;
@@ -38,7 +40,6 @@ import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Shell;
 import org.eclipse.swtbot.swt.finder.SWTBot;
 import org.eclipse.swtbot.swt.finder.finders.UIThreadRunnable;
-import org.eclipse.swtbot.swt.finder.waits.Conditions;
 import org.eclipse.swtbot.swt.finder.widgets.SWTBotButton;
 import org.eclipse.swtbot.swt.finder.widgets.SWTBotShell;
 import org.eclipse.swtbot.swt.finder.widgets.SWTBotText;
@@ -441,7 +442,7 @@ public abstract class DesignerTestCase extends Assertions {
 		// wait for all refresh jobs to finish
 		Object family = ReflectionUtils.getFieldOptObject(FilteredItemsSelectionDialog.class, "JOB_FAMILY");
 		if (family != null) { // introduced with 3.138
-			Job.getJobManager().join(family, null);
+			bot.waitUntil(waitForJobs(family, "Open Type Jobs"));
 		} else {
 			UIThreadRunnable.syncExec(() -> waitEventLoop(5000));
 		}
@@ -453,7 +454,7 @@ public abstract class DesignerTestCase extends Assertions {
 		});
 		SWTBotButton button = shell.button(buttonName);
 		// wait for OK button state to be updated after the table has been populated
-		bot.waitUntil(Conditions.widgetIsEnabled(button), 30000);
+		bot.waitUntil(widgetIsEnabled(button), 30000);
 		button.click();
 	}
 
