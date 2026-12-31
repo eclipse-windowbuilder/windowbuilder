@@ -45,7 +45,6 @@ import org.eclipse.swtbot.swt.finder.widgets.SWTBotShell;
 import org.eclipse.swtbot.swt.finder.widgets.SWTBotText;
 import org.eclipse.ui.dialogs.FilteredItemsSelectionDialog;
 import org.eclipse.ui.editors.text.EditorsUI;
-import org.eclipse.ui.internal.UIPlugin;
 import org.eclipse.ui.internal.ide.IDEInternalPreferences;
 import org.eclipse.ui.internal.ide.IDEWorkbenchPlugin;
 import org.eclipse.ui.texteditor.spelling.SpellingService;
@@ -130,7 +129,6 @@ public abstract class DesignerTestCase extends Assertions {
 		IDEWorkbenchPlugin.getDefault().getPreferenceStore().setValue(
 				IDEInternalPreferences.EXIT_PROMPT_ON_CLOSE_LAST_WINDOW,
 				false);
-		UIPlugin.getDefault().getPreferenceStore().setValue("ENABLE_ANIMATIONS", false);
 		// disable spell checking
 		{
 			IPreferenceStore preferenceStore = EditorsUI.getPreferenceStore();
