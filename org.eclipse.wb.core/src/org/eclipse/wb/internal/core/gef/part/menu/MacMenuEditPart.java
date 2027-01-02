@@ -18,7 +18,6 @@ import org.eclipse.wb.internal.core.model.menu.IMenuInfo;
 
 import org.eclipse.draw2d.IFigure;
 import org.eclipse.draw2d.geometry.Rectangle;
-import org.eclipse.gef.GraphicalEditPart;
 import org.eclipse.gef.LayerConstants;
 import org.eclipse.gef.editparts.LayerManager;
 
@@ -75,8 +74,7 @@ public final class MacMenuEditPart extends MenuEditPart {
 			LayerManager.Helper.find(getViewer()).getLayer(LayerConstants.PRIMARY_LAYER).add(getFigure());
 			m_addedSelf = true;
 			// add invisible fake figure to the content pane to keep index right
-			GraphicalEditPart parent = (GraphicalEditPart) getParent();
-			parent.getContentPane().add(getFakeFigure(), index);
+			getContentPane().add(getFakeFigure(), index);
 			return true;
 		}
 		return false;
