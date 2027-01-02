@@ -434,6 +434,8 @@ public class ActionGefTest extends SwingGefTest {
 					}
 				}"""));
 		waitForAutoBuild();
+		// wait for JDT indexing to complete
+		waitEventLoop(1000);
 	}
 
 	/**
